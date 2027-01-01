@@ -1,0 +1,1546 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="pbrlib.panels.websockets_server" href="pbrlib.panels.websockets_server.html"><link rel="prev" title="pbrlib.panels.monitor" href="pbrlib.panels.monitor.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>pbrlib.panels.video_server - pbrlib documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">pbrlib documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">pbrlib documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><input aria-label="Toggle navigation of User guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/db.html">Data files and spectra with pbrlib.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/devices.html">Devices and instrument connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/experiments.html">Measurement runs and resonance tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/filt.html">Filtering, peak detection, and resonance fits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/io.html">Input and output with pbrlib.io</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/materials.html">Material properties with pbrlib.materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/para.html">Processes, threads, and locks with pbrlib.para</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/quick-tour.html">Quick tour of pbrlib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/solve.html">Solving Euler–Bernoulli beams and damping models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/tune.html">Tuning studies and colormap plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/utils.html">Utilities: grids, iteration, conditions, and parsing</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="pbrlib.html">pbrlib</a><input aria-label="Toggle navigation of pbrlib" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.cfg.html">pbrlib.cfg</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.db.html">pbrlib.db</a><input aria-label="Toggle navigation of pbrlib.db" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.analyzed.html">pbrlib.db.analyzed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.analyzer.html">pbrlib.db.analyzer</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.db.datafiles.html">pbrlib.db.datafiles</a><input aria-label="Toggle navigation of pbrlib.db.datafiles" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.autofocus.html">pbrlib.db.datafiles.autofocus</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.background.html">pbrlib.db.datafiles.background</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.comment.html">pbrlib.db.datafiles.comment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.common.html">pbrlib.db.datafiles.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.noise.html">pbrlib.db.datafiles.noise</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.spectra.html">pbrlib.db.datafiles.spectra</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.sweep.html">pbrlib.db.datafiles.sweep</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.tracked_resonances.html">pbrlib.db.datafiles.tracked_resonances</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.diary.html">pbrlib.db.diary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.journal.html">pbrlib.db.journal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.matlab_file.html">pbrlib.db.matlab_file</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.devices.html">pbrlib.devices</a><input aria-label="Toggle navigation of pbrlib.devices" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.alicat_mfc.html">pbrlib.devices.alicat_mfc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.arduino.html">pbrlib.devices.arduino</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.attenuator.html">pbrlib.devices.attenuator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.atto.html">pbrlib.devices.atto</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.atto_ether.html">pbrlib.devices.atto_ether</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.attoman.html">pbrlib.devices.attoman</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.cobolt_laser.html">pbrlib.devices.cobolt_laser</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.devices.external_drivers.html">pbrlib.devices.external_drivers</a><input aria-label="Toggle navigation of pbrlib.devices.external_drivers" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.devices.external_drivers.TLPM.html">pbrlib.devices.external_drivers.TLPM</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.gamma_vacuum_pump.html">pbrlib.devices.gamma_vacuum_pump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.generic_positioner.html">pbrlib.devices.generic_positioner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.generic_vna.html">pbrlib.devices.generic_vna</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.keithly2182a.html">pbrlib.devices.keithly2182a</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.keithly6430.html">pbrlib.devices.keithly6430</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.korad.html">pbrlib.devices.korad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.laserpowercontrol_class.html">pbrlib.devices.laserpowercontrol_class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.peaktech2040.html">pbrlib.devices.peaktech2040</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.pfeiffer_pump.html">pbrlib.devices.pfeiffer_pump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.powermeter_visa_wrapper.html">pbrlib.devices.powermeter_visa_wrapper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.ppms.html">pbrlib.devices.ppms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.redpitaya.html">pbrlib.devices.redpitaya</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.sa.html">pbrlib.devices.sa</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_camera.html">pbrlib.devices.thorlabs_camera</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_positioner.html">pbrlib.devices.thorlabs_positioner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_powermeter.html">pbrlib.devices.thorlabs_powermeter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.visautils.html">pbrlib.devices.visautils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.vna.html">pbrlib.devices.vna</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.zinst.html">pbrlib.devices.zinst</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.zvna.html">pbrlib.devices.zvna</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.experiments.html">pbrlib.experiments</a><input aria-label="Toggle navigation of pbrlib.experiments" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.adr_helper.html">pbrlib.experiments.adr_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.camera_positioning_helper.html">pbrlib.experiments.camera_positioning_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.focus_helper.html">pbrlib.experiments.focus_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.generic_experiment.html">pbrlib.experiments.generic_experiment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.lab_pc_services.html">pbrlib.experiments.lab_pc_services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.monitor_helper.html">pbrlib.experiments.monitor_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.piezo_helper.html">pbrlib.experiments.piezo_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.pl_measurement_run.html">pbrlib.experiments.pl_measurement_run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.position_scan_helper.html">pbrlib.experiments.position_scan_helper</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.html">pbrlib.experiments.resonance_tracker</a><input aria-label="Toggle navigation of pbrlib.experiments.resonance_tracker" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.common.html">pbrlib.experiments.resonance_tracker.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.storing_resonance_tracker.html">pbrlib.experiments.resonance_tracker.storing_resonance_tracker</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_helper.html">pbrlib.experiments.spectra_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_measurement_run.html">pbrlib.experiments.spectra_measurement_run</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.html">pbrlib.filt</a><input aria-label="Toggle navigation of pbrlib.filt" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.euler_bernoulli_detector.html">pbrlib.filt.euler_bernoulli_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.filtering.html">pbrlib.filt.filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fit_collection.html">pbrlib.filt.fit_collection</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.fits.html">pbrlib.filt.fits</a><input aria-label="Toggle navigation of pbrlib.filt.fits" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.common.html">pbrlib.filt.fits.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_fit.html">pbrlib.filt.fits.duffing_spectrum_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_power_sweep_fit.html">pbrlib.filt.fits.duffing_spectrum_power_sweep_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.ebb_dilu_fit.html">pbrlib.filt.fits.ebb_dilu_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.fano_fit.html">pbrlib.filt.fits.fano_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.linear_resonance_peak_fit.html">pbrlib.filt.fits.linear_resonance_peak_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.ringdown_fit.html">pbrlib.filt.fits.ringdown_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.uncertain.html">pbrlib.filt.fits.uncertain</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fourier.html">pbrlib.filt.fourier</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.intervals.html">pbrlib.filt.intervals</a><input aria-label="Toggle navigation of pbrlib.filt.intervals" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.common.html">pbrlib.filt.intervals.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.detect_flyax.html">pbrlib.filt.intervals.detect_flyax</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.detect_rolling_median.html">pbrlib.filt.intervals.detect_rolling_median</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.mode_number_detector.html">pbrlib.filt.mode_number_detector</a><input aria-label="Toggle navigation of pbrlib.filt.mode_number_detector" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.branch_detector.html">pbrlib.filt.mode_number_detector.branch_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.ebb_detector.html">pbrlib.filt.mode_number_detector.ebb_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.guessed_detector.html">pbrlib.filt.mode_number_detector.guessed_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.hopping_detector.html">pbrlib.filt.mode_number_detector.hopping_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.mode_collection.html">pbrlib.filt.mode_number_detector.mode_collection</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.spectra.html">pbrlib.filt.spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.full.html">pbrlib.full</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.gen.html">pbrlib.gen</a><input aria-label="Toggle navigation of pbrlib.gen" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.duffing_resonance.html">pbrlib.gen.duffing_resonance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.linear_resonance.html">pbrlib.gen.linear_resonance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.patterns.html">pbrlib.gen.patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.io.html">pbrlib.io</a><input aria-label="Toggle navigation of pbrlib.io" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.calen_contact.html">pbrlib.io.calen_contact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.file.html">pbrlib.io.file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.hdf5_storage.html">pbrlib.io.hdf5_storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.parsing.html">pbrlib.io.parsing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.plotting.html">pbrlib.io.plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.pretty.html">pbrlib.io.pretty</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.tele.html">pbrlib.io.tele</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.warp.html">pbrlib.io.warp</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.materials.html">pbrlib.materials</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="pbrlib.panels.html">pbrlib.panels</a><input aria-label="Toggle navigation of pbrlib.panels" checked="" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.flask_server.html">pbrlib.panels.flask_server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.microscope.html">pbrlib.panels.microscope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.monitor.html">pbrlib.panels.monitor</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pbrlib.panels.video_server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.websockets_server.html">pbrlib.panels.websockets_server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.para.html">pbrlib.para</a><input aria-label="Toggle navigation of pbrlib.para" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.locks.html">pbrlib.para.locks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.processes.html">pbrlib.para.processes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.threads.html">pbrlib.para.threads</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.solve.html">pbrlib.solve</a><input aria-label="Toggle navigation of pbrlib.solve" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.ebb_solver.html">pbrlib.solve.ebb_solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.generic_solver.html">pbrlib.solve.generic_solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.mechanics_losses.html">pbrlib.solve.mechanics_losses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.wilson_rae_dilution.html">pbrlib.solve.wilson_rae_dilution</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.tune.html">pbrlib.tune</a><input aria-label="Toggle navigation of pbrlib.tune" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.tune.tuning_plot.html">pbrlib.tune.tuning_plot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.tune.tuning_study.html">pbrlib.tune.tuning_study</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.utils.html">pbrlib.utils</a><input aria-label="Toggle navigation of pbrlib.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.io.html">pbrlib.utils.io</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.iterators.html">pbrlib.utils.iterators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.local_file_cache.html">pbrlib.utils.local_file_cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.notebook_hacks.html">pbrlib.utils.notebook_hacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.parsing.html">pbrlib.utils.parsing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.plotting.html">pbrlib.utils.plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.scripting.html">pbrlib.utils.scripting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.share.html">pbrlib.utils.share</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.structures.html">pbrlib.utils.structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.timing.html">pbrlib.utils.timing</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.vision.html">pbrlib.vision</a><input aria-label="Toggle navigation of pbrlib.vision" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.vision.image.html">pbrlib.vision.image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.vision.image_stack.html">pbrlib.vision.image_stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.cfg.html">pbrlib.cfg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.materials.html">pbrlib.materials</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.db.html">pbrlib.db</a><input aria-label="Toggle navigation of pbrlib.db" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.analyzed.html">pbrlib.db.analyzed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.analyzer.html">pbrlib.db.analyzer</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.db.datafiles.html">pbrlib.db.datafiles</a><input aria-label="Toggle navigation of pbrlib.db.datafiles" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.autofocus.html">pbrlib.db.datafiles.autofocus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.background.html">pbrlib.db.datafiles.background</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.comment.html">pbrlib.db.datafiles.comment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.common.html">pbrlib.db.datafiles.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.noise.html">pbrlib.db.datafiles.noise</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.spectra.html">pbrlib.db.datafiles.spectra</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.sweep.html">pbrlib.db.datafiles.sweep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.tracked_resonances.html">pbrlib.db.datafiles.tracked_resonances</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.diary.html">pbrlib.db.diary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.journal.html">pbrlib.db.journal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.matlab_file.html">pbrlib.db.matlab_file</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.devices.html">pbrlib.devices</a><input aria-label="Toggle navigation of pbrlib.devices" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.alicat_mfc.html">pbrlib.devices.alicat_mfc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.arduino.html">pbrlib.devices.arduino</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.attenuator.html">pbrlib.devices.attenuator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.atto.html">pbrlib.devices.atto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.atto_ether.html">pbrlib.devices.atto_ether</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.attoman.html">pbrlib.devices.attoman</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.cobolt_laser.html">pbrlib.devices.cobolt_laser</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.devices.external_drivers.html">pbrlib.devices.external_drivers</a><input aria-label="Toggle navigation of pbrlib.devices.external_drivers" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.external_drivers.TLPM.html">pbrlib.devices.external_drivers.TLPM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.gamma_vacuum_pump.html">pbrlib.devices.gamma_vacuum_pump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.generic_positioner.html">pbrlib.devices.generic_positioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.generic_vna.html">pbrlib.devices.generic_vna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.keithly2182a.html">pbrlib.devices.keithly2182a</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.keithly6430.html">pbrlib.devices.keithly6430</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.korad.html">pbrlib.devices.korad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.laserpowercontrol_class.html">pbrlib.devices.laserpowercontrol_class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.peaktech2040.html">pbrlib.devices.peaktech2040</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.pfeiffer_pump.html">pbrlib.devices.pfeiffer_pump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.powermeter_visa_wrapper.html">pbrlib.devices.powermeter_visa_wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.ppms.html">pbrlib.devices.ppms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.redpitaya.html">pbrlib.devices.redpitaya</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.sa.html">pbrlib.devices.sa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_camera.html">pbrlib.devices.thorlabs_camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_positioner.html">pbrlib.devices.thorlabs_positioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_powermeter.html">pbrlib.devices.thorlabs_powermeter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.visautils.html">pbrlib.devices.visautils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.vna.html">pbrlib.devices.vna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.zinst.html">pbrlib.devices.zinst</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.zvna.html">pbrlib.devices.zvna</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.experiments.html">pbrlib.experiments</a><input aria-label="Toggle navigation of pbrlib.experiments" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.adr_helper.html">pbrlib.experiments.adr_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.camera_positioning_helper.html">pbrlib.experiments.camera_positioning_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.focus_helper.html">pbrlib.experiments.focus_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.generic_experiment.html">pbrlib.experiments.generic_experiment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.lab_pc_services.html">pbrlib.experiments.lab_pc_services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.monitor_helper.html">pbrlib.experiments.monitor_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.piezo_helper.html">pbrlib.experiments.piezo_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.pl_measurement_run.html">pbrlib.experiments.pl_measurement_run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.position_scan_helper.html">pbrlib.experiments.position_scan_helper</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.html">pbrlib.experiments.resonance_tracker</a><input aria-label="Toggle navigation of pbrlib.experiments.resonance_tracker" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.common.html">pbrlib.experiments.resonance_tracker.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.storing_resonance_tracker.html">pbrlib.experiments.resonance_tracker.storing_resonance_tracker</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_helper.html">pbrlib.experiments.spectra_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_measurement_run.html">pbrlib.experiments.spectra_measurement_run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.common.html">pbrlib.experiments.spectra_helper.common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.interval_logic.html">pbrlib.experiments.spectra_helper.interval_logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.power_logic.html">pbrlib.experiments.spectra_helper.power_logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.spectra_helper.html">pbrlib.experiments.spectra_helper.spectra_helper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.common.html">pbrlib.experiments.spectra_helper_v2.common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.recorder_worker.html">pbrlib.experiments.spectra_helper_v2.recorder_worker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2.spectra_helper_v2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.full.html">pbrlib.full</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.filt.html">pbrlib.filt</a><input aria-label="Toggle navigation of pbrlib.filt" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.euler_bernoulli_detector.html">pbrlib.filt.euler_bernoulli_detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.filtering.html">pbrlib.filt.filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.fit_collection.html">pbrlib.filt.fit_collection</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.fits.html">pbrlib.filt.fits</a><input aria-label="Toggle navigation of pbrlib.filt.fits" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.common.html">pbrlib.filt.fits.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_fit.html">pbrlib.filt.fits.duffing_spectrum_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_power_sweep_fit.html">pbrlib.filt.fits.duffing_spectrum_power_sweep_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.ebb_dilu_fit.html">pbrlib.filt.fits.ebb_dilu_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.fano_fit.html">pbrlib.filt.fits.fano_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.linear_resonance_peak_fit.html">pbrlib.filt.fits.linear_resonance_peak_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.ringdown_fit.html">pbrlib.filt.fits.ringdown_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.uncertain.html">pbrlib.filt.fits.uncertain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.fourier.html">pbrlib.filt.fourier</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.intervals.html">pbrlib.filt.intervals</a><input aria-label="Toggle navigation of pbrlib.filt.intervals" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.common.html">pbrlib.filt.intervals.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.detect_flyax.html">pbrlib.filt.intervals.detect_flyax</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.detect_rolling_median.html">pbrlib.filt.intervals.detect_rolling_median</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.mode_number_detector.html">pbrlib.filt.mode_number_detector</a><input aria-label="Toggle navigation of pbrlib.filt.mode_number_detector" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.branch_detector.html">pbrlib.filt.mode_number_detector.branch_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.ebb_detector.html">pbrlib.filt.mode_number_detector.ebb_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.guessed_detector.html">pbrlib.filt.mode_number_detector.guessed_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.hopping_detector.html">pbrlib.filt.mode_number_detector.hopping_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.mode_collection.html">pbrlib.filt.mode_number_detector.mode_collection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.spectra.html">pbrlib.filt.spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.gen.html">pbrlib.gen</a><input aria-label="Toggle navigation of pbrlib.gen" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.duffing_resonance.html">pbrlib.gen.duffing_resonance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.linear_resonance.html">pbrlib.gen.linear_resonance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.patterns.html">pbrlib.gen.patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.io.html">pbrlib.io</a><input aria-label="Toggle navigation of pbrlib.io" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.calen_contact.html">pbrlib.io.calen_contact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.file.html">pbrlib.io.file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.hdf5_storage.html">pbrlib.io.hdf5_storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.parsing.html">pbrlib.io.parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.plotting.html">pbrlib.io.plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.pretty.html">pbrlib.io.pretty</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.tele.html">pbrlib.io.tele</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.warp.html">pbrlib.io.warp</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="pbrlib.panels.html">pbrlib.panels</a><input aria-label="Toggle navigation of pbrlib.panels" checked="" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.flask_server.html">pbrlib.panels.flask_server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.microscope.html">pbrlib.panels.microscope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.monitor.html">pbrlib.panels.monitor</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">pbrlib.panels.video_server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.websockets_server.html">pbrlib.panels.websockets_server</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.para.html">pbrlib.para</a><input aria-label="Toggle navigation of pbrlib.para" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.locks.html">pbrlib.para.locks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.processes.html">pbrlib.para.processes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.threads.html">pbrlib.para.threads</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.solve.html">pbrlib.solve</a><input aria-label="Toggle navigation of pbrlib.solve" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.ebb_solver.html">pbrlib.solve.ebb_solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.generic_solver.html">pbrlib.solve.generic_solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.mechanics_losses.html">pbrlib.solve.mechanics_losses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.wilson_rae_dilution.html">pbrlib.solve.wilson_rae_dilution</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.tune.html">pbrlib.tune</a><input aria-label="Toggle navigation of pbrlib.tune" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.tune.tuning_plot.html">pbrlib.tune.tuning_plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.tune.tuning_study.html">pbrlib.tune.tuning_study</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.utils.html">pbrlib.utils</a><input aria-label="Toggle navigation of pbrlib.utils" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.io.html">pbrlib.utils.io</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.iterators.html">pbrlib.utils.iterators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.local_file_cache.html">pbrlib.utils.local_file_cache</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.notebook_hacks.html">pbrlib.utils.notebook_hacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.parsing.html">pbrlib.utils.parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.plotting.html">pbrlib.utils.plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.scripting.html">pbrlib.utils.scripting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.share.html">pbrlib.utils.share</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.structures.html">pbrlib.utils.structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.timing.html">pbrlib.utils.timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.vision.html">pbrlib.vision</a><input aria-label="Toggle navigation of pbrlib.vision" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.vision.image.html">pbrlib.vision.image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.vision.image_stack.html">pbrlib.vision.image_stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-pbrlib.panels.video_server">
+<span id="pbrlib-panels-video-server"></span><h1>pbrlib.panels.video_server<a class="headerlink" href="#module-pbrlib.panels.video_server" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Toplevel modules in <code class="docutils literal notranslate"><span class="pre">pbrlib</span></code> typically re-export all names from their
+respective submodules using star-imports (e.g., <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.submodule</span> <span class="pre">import</span> <span class="pre">*</span></code>).</p>
+<p>This provides two primary ways to access the library:</p>
+<ul class="simple">
+<li><p><strong>Module-based import</strong>: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pbrlib</span> <span class="pre">import</span> <span class="pre">io</span></code>. This keeps the namespace
+clean and avoids naming collisions. The disadvantage is that each required
+submodule must be imported separately.</p></li>
+<li><p><strong>Full-namespace import</strong>: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pbrlib.full</span> <span class="pre">import</span> <span class="pre">*</span></code>. This provides
+maximum convenience: commonly used tools, including NumPy and Matplotlib,
+are available globally, making it ideal for interactive notebooks. The
+disadvantage is that it pollutes the global namespace and can cause naming
+collisions in larger scripts.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">pbrlib.full</span></code> module acts as a convenience aggregator that imports
+all major submodules and common third-party dependencies into a single
+namespace.</p>
+</div>
+<p>WebRTC video streaming server for pbrlib panels.</p>
+<p>API documentation: <a class="reference external" href="https://zaphb.github.io/pbrlib-docs/generated/pbrlib.panels.video_server.html">https://zaphb.github.io/pbrlib-docs/generated/pbrlib.panels.video_server.html</a></p>
+<p>Based on <a class="reference external" href="https://github.com/aiortc/aiortc/tree/main/examples/webcam">https://github.com/aiortc/aiortc/tree/main/examples/webcam</a>.</p>
+<p>The module splits into a frontend and a backend half:</p>
+<ul class="simple">
+<li><p>Frontend: <a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker" title="pbrlib.panels.video_server.VideoWorker"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoWorker</span></code></a> (instantiate it in the foreground
+process, e.g. from a Jupyter notebook) spawns a daemon background
+process running <a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend" title="pbrlib.panels.video_server.VideoWorkerBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoWorkerBackend</span></code></a>, an aiohttp server that
+serves a <a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a> as a WebRTC video stream via
+<a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack" title="pbrlib.panels.video_server.VideoTrack"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoTrack</span></code></a> (an aiortc <code class="docutils literal notranslate"><span class="pre">MediaStreamTrack</span></code>).  All
+communication with the backend goes through the worker’s methods
+(pipe commands such as <code class="docutils literal notranslate"><span class="pre">'latest-frame'</span></code> or <code class="docutils literal notranslate"><span class="pre">'camera-params'</span></code>).</p></li>
+<li><p>Video sources: <a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a> is the pickleable base
+class (attributes that cannot be pickled must start with
+<code class="docutils literal notranslate"><span class="pre">._nopick</span></code>); concrete implementations are <a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource" title="pbrlib.panels.video_server.DummyVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">DummyVideoSource</span></code></a>
+(hardware-free demo pattern), <a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource" title="pbrlib.panels.video_server.ThorcamVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThorcamVideoSource</span></code></a> (Thorlabs
+camera) and <a class="reference internal" href="#pbrlib.panels.video_server.WebcamVideoSource" title="pbrlib.panels.video_server.WebcamVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">WebcamVideoSource</span></code></a> (any <code class="docutils literal notranslate"><span class="pre">cv2.VideoCapture</span></code>
+source).</p></li>
+</ul>
+<p>The browser side is a static page served from the
+<code class="docutils literal notranslate"><span class="pre">pbrlib.panels.static.video_worker</span></code> resource bundle (<code class="docutils literal notranslate"><span class="pre">index.html</span></code>,
+<code class="docutils literal notranslate"><span class="pre">client.js</span></code>).  The commented-out <code class="docutils literal notranslate"><span class="pre">aiortc.codecs.vpx</span></code> constants
+below the imports are a hacky way to influence video quality.</p>
+<p class="rubric">Classes</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource" title="pbrlib.panels.video_server.DummyVideoSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DummyVideoSource</span></code></a>()</p></td>
+<td><p>Example video that works without any hardware, shows three colored boxes with varying brightness</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a>()</p></td>
+<td><p>This class is intended to be created by the frontend process and passed to the backend process as parameter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource" title="pbrlib.panels.video_server.ThorcamVideoSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ThorcamVideoSource</span></code></a>([serial])</p></td>
+<td><p>Video source that connects to a webcam or similar via cv2.VideoCapture(...)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack" title="pbrlib.panels.video_server.VideoTrack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VideoTrack</span></code></a>([videoSource])</p></td>
+<td><p>Class that represents a aiortc MediaStreamTrack that serves data obtained from the passed videoSource.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker" title="pbrlib.panels.video_server.VideoWorker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VideoWorker</span></code></a>([videoSource, forceCodec, port, ...])</p></td>
+<td><p>Instantiate this class in the foreground process, e.g. from a jupyter notebook.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend" title="pbrlib.panels.video_server.VideoWorkerBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VideoWorkerBackend</span></code></a>(videoSource[, ...])</p></td>
+<td><p>Do not this class in the foreground process, e.g. from a jupyter notebook.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.panels.video_server.WebcamVideoSource" title="pbrlib.panels.video_server.WebcamVideoSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebcamVideoSource</span></code></a>([cameraIndexOrPath, ...])</p></td>
+<td><p>Video source that connects to a webcam or similar via cv2.VideoCapture(...)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.panels.video_server.</span></span><span class="sig-name descname"><span class="pre">GenericVideoSource</span></span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>This class is intended to be created by the frontend process and passed
+to the backend process as parameter. Instances must be pickleable, all
+attributes that cannot be pickled must start with ._nopick, to exclude them
+from serialization. Implement .open() and .close() method to open/cleanup
+resources and other non-pickleable things.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the video source defaults.</p>
+<p>Sets up the exception list (<code class="docutils literal notranslate"><span class="pre">_exceptions</span></code>, filled by the
+subclasses’ <code class="docutils literal notranslate"><span class="pre">updateBuffer</span></code>), the normalized region of interest
+<code class="docutils literal notranslate"><span class="pre">roi</span></code> (<code class="docutils literal notranslate"><span class="pre">[x0,</span> <span class="pre">y0,</span> <span class="pre">x1,</span> <span class="pre">y1]</span></code> in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>), the 2x2 identity
+<code class="docutils literal notranslate"><span class="pre">transform</span></code> matrix (rotate/mirror applied in
+<a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack.recv" title="pbrlib.panels.video_server.VideoTrack.recv"><code class="xref py py-meth docutils literal notranslate"><span class="pre">VideoTrack.recv()</span></code></a>), <code class="docutils literal notranslate"><span class="pre">blacklevel</span></code> (0), <code class="docutils literal notranslate"><span class="pre">brightness</span></code>
+(10), <code class="docutils literal notranslate"><span class="pre">gain</span></code> (1) and <code class="docutils literal notranslate"><span class="pre">lastUpdatedProcessedBuffer</span></code> (0).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.open" title="Link to this definition">¶</a></dt>
+<dd><p>Hook: open the (non-pickleable) resource.</p>
+<p>Override in subclasses; the base implementation does nothing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.updateSettings">
+<span class="sig-name descname"><span class="pre">updateSettings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.updateSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Recompute derived settings from the current ones.</p>
+<p>The base implementation only sets <code class="docutils literal notranslate"><span class="pre">gain</span> <span class="pre">=</span> <span class="pre">(brightness/10)**2</span></code>;
+subclasses (e.g. <a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource" title="pbrlib.panels.video_server.ThorcamVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThorcamVideoSource</span></code></a>) override this to
+push settings to the hardware.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.rawFrame">
+<span class="sig-name descname"><span class="pre">rawFrame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.rawFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Return the latest raw (unprocessed) frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The current <code class="docutils literal notranslate"><span class="pre">buffer</span></code> attribute (the latest fetched frame) if
+it exists, otherwise <code class="docutils literal notranslate"><span class="pre">None</span></code> (implicit).  Subclasses with raw
+camera access (e.g. <a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource" title="pbrlib.panels.video_server.ThorcamVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThorcamVideoSource</span></code></a>) override this.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.fullResolution">
+<span class="sig-name descname"><span class="pre">fullResolution</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.fullResolution" title="Link to this definition">¶</a></dt>
+<dd><p>Return the full sensor resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">(np.nan,</span> <span class="pre">np.nan,</span> <span class="pre">np.nan)</span></code> – a sentinel meaning “unknown”;
+subclasses override this with the real resolution.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.currentBufferShape">
+<span class="sig-name descname"><span class="pre">currentBufferShape</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.currentBufferShape" title="Link to this definition">¶</a></dt>
+<dd><p>Return the shape of the current buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">buffer.shape</span></code> if a <code class="docutils literal notranslate"><span class="pre">buffer</span></code> attribute exists, otherwise
+the <code class="docutils literal notranslate"><span class="pre">(np.nan,</span> <span class="pre">np.nan,</span> <span class="pre">np.nan)</span></code> sentinel.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.maxFramerate">
+<span class="sig-name descname"><span class="pre">maxFramerate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.maxFramerate" title="Link to this definition">¶</a></dt>
+<dd><p>Return the maximum framerate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">_maxFramerate</span></code> attribute if set, otherwise 30 (frames
+per second).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.updateBuffer">
+<span class="sig-name descname"><span class="pre">updateBuffer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.updateBuffer" title="Link to this definition">¶</a></dt>
+<dd><p>Hook: fetch/refresh the <code class="docutils literal notranslate"><span class="pre">buffer</span></code> attribute (raises).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.GenericVideoSource.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.GenericVideoSource.close" title="Link to this definition">¶</a></dt>
+<dd><p>Hook: close/cleanup the (non-pickleable) resource.</p>
+<p>Override in subclasses; the base implementation does nothing.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.DummyVideoSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.panels.video_server.</span></span><span class="sig-name descname"><span class="pre">DummyVideoSource</span></span><a class="headerlink" href="#pbrlib.panels.video_server.DummyVideoSource" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a></p>
+<p>Example video that works without any hardware, shows three
+colored boxes with varying brightness</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.DummyVideoSource.fullResolution">
+<span class="sig-name descname"><span class="pre">fullResolution</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.DummyVideoSource.fullResolution" title="Link to this definition">¶</a></dt>
+<dd><p>Return the full resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The synthetic frame shape <code class="docutils literal notranslate"><span class="pre">(720,</span> <span class="pre">1280,</span> <span class="pre">3)</span></code> (height, width,
+RGB channels).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.DummyVideoSource.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.DummyVideoSource.open" title="Link to this definition">¶</a></dt>
+<dd><p>Open the resource.</p>
+<p>Allocates the zero-initialized <code class="docutils literal notranslate"><span class="pre">buffer</span></code> of the full
+resolution.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.DummyVideoSource.updateBuffer">
+<span class="sig-name descname"><span class="pre">updateBuffer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.DummyVideoSource.updateBuffer" title="Link to this definition">¶</a></dt>
+<dd><p>Regenerate the synthetic demo frames.</p>
+<p>Redraws a black frame with three colored boxes whose brightness
+oscillates sinusoidally at different periods (plus uniform noise
+of amplitude 30), then crops to the <code class="docutils literal notranslate"><span class="pre">roi</span></code> (normalized
+coordinates, minimum crop extent 10 pixels) and stores the
+result in <code class="docutils literal notranslate"><span class="pre">buffer</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.ThorcamVideoSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.panels.video_server.</span></span><span class="sig-name descname"><span class="pre">ThorcamVideoSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.ThorcamVideoSource" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a></p>
+<p>Video source that connects to a webcam or similar via cv2.VideoCapture(…)</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.ThorcamVideoSource.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.ThorcamVideoSource.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the video source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>serial</strong> – Serial number of the Thorlabs camera, passed to
+<code class="xref py py-class docutils literal notranslate"><span class="pre">pbrlib.devices.Thorcam</span></code>; <code class="docutils literal notranslate"><span class="pre">None</span></code> lets the device
+layer pick the camera.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.ThorcamVideoSource.fullResolution">
+<span class="sig-name descname"><span class="pre">fullResolution</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.ThorcamVideoSource.fullResolution" title="Link to this definition">¶</a></dt>
+<dd><p>Return the full sensor resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera’s full resolution, delegated to
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">pbrlib.devices.Thorcam.fullResolution()</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.ThorcamVideoSource.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.ThorcamVideoSource.open" title="Link to this definition">¶</a></dt>
+<dd><p>Open the camera.</p>
+<p>Creates and starts a <code class="xref py py-class docutils literal notranslate"><span class="pre">pbrlib.devices.Thorcam</span></code> (if not
+already open) and resets the collected <code class="docutils literal notranslate"><span class="pre">_exceptions</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.ThorcamVideoSource.updateSettings">
+<span class="sig-name descname"><span class="pre">updateSettings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.ThorcamVideoSource.updateSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Set camera parameters according to blacklevel, brightness and roi,
+and reset attribute values to neutral afterwards</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.ThorcamVideoSource.updateBuffer">
+<span class="sig-name descname"><span class="pre">updateBuffer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.ThorcamVideoSource.updateBuffer" title="Link to this definition">¶</a></dt>
+<dd><p>Fetch a camera frame and crop it to the <code class="docutils literal notranslate"><span class="pre">roi</span></code>.</p>
+<p>Reads the camera’s latest frame, scales it down by 4 (the camera
+delivers 16-bit values), converts to <code class="docutils literal notranslate"><span class="pre">uint8</span></code> and crops to the
+normalized <code class="docutils literal notranslate"><span class="pre">roi</span></code> (minimum crop extent 10 pixels; the hardware
+ROI cannot be changed fast enough, so the crop is done in
+Python).  On any exception, <code class="docutils literal notranslate"><span class="pre">[time,</span> <span class="pre">exception]</span></code> is appended to
+<code class="docutils literal notranslate"><span class="pre">_exceptions</span></code> instead of propagating.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.ThorcamVideoSource.rawFrame">
+<span class="sig-name descname"><span class="pre">rawFrame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.ThorcamVideoSource.rawFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Return the latest raw camera frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera’s <code class="docutils literal notranslate"><span class="pre">latestFrame()</span></code> in its raw (16-bit) format,
+without the //4 scaling and ROI crop applied in
+<a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource.updateBuffer" title="pbrlib.panels.video_server.ThorcamVideoSource.updateBuffer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">updateBuffer()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.ThorcamVideoSource.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.ThorcamVideoSource.close" title="Link to this definition">¶</a></dt>
+<dd><p>Close the camera.</p>
+<p>Closes the underlying <code class="xref py py-class docutils literal notranslate"><span class="pre">pbrlib.devices.Thorcam</span></code> (if open)
+and drops the <code class="docutils literal notranslate"><span class="pre">_nopickCamera</span></code> reference.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.WebcamVideoSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.panels.video_server.</span></span><span class="sig-name descname"><span class="pre">WebcamVideoSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cameraIndexOrPath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorMode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'color'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subsamplingFactor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.WebcamVideoSource" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a></p>
+<p>Video source that connects to a webcam or similar via cv2.VideoCapture(…)</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.WebcamVideoSource.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cameraIndexOrPath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorMode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'color'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subsamplingFactor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.WebcamVideoSource.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the video source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cameraIndexOrPath</strong> – Index or path passed to
+<code class="xref py py-class docutils literal notranslate"><span class="pre">cv2.VideoCapture</span></code> (default <code class="docutils literal notranslate"><span class="pre">0</span></code>).</p></li>
+<li><p><strong>colorMode</strong> – <code class="docutils literal notranslate"><span class="pre">'color'</span></code>, <code class="docutils literal notranslate"><span class="pre">'gray'</span></code>/<code class="docutils literal notranslate"><span class="pre">'grey'</span></code>, or a
+<code class="docutils literal notranslate"><span class="pre">[mode,</span> <span class="pre">r,</span> <span class="pre">g,</span> <span class="pre">b]</span></code> list applying per-channel factors
+(default <code class="docutils literal notranslate"><span class="pre">'color'</span></code>).</p></li>
+<li><p><strong>subsamplingFactor</strong> – Fractional subsampling factor; values
+<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1</span></code> keep every <code class="docutils literal notranslate"><span class="pre">1/factor</span></code>-th row and column
+(default <code class="docutils literal notranslate"><span class="pre">1</span></code>, i.e. no subsampling).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.WebcamVideoSource.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.WebcamVideoSource.open" title="Link to this definition">¶</a></dt>
+<dd><p>Open the capture.</p>
+<p>Creates the <code class="xref py py-class docutils literal notranslate"><span class="pre">cv2.VideoCapture</span></code> (if not already open) and
+resets the collected <code class="docutils literal notranslate"><span class="pre">_exceptions</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.WebcamVideoSource.updateBuffer">
+<span class="sig-name descname"><span class="pre">updateBuffer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.WebcamVideoSource.updateBuffer" title="Link to this definition">¶</a></dt>
+<dd><p>Fetch one frame into <code class="docutils literal notranslate"><span class="pre">buffer</span></code>.</p>
+<p>Reads a frame from the capture, optionally applies subsampling
+(<code class="docutils literal notranslate"><span class="pre">subsamplingFactor</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>) and the color mode / per-channel
+factors, and stores the result in <code class="docutils literal notranslate"><span class="pre">buffer</span></code>.  On any exception,
+<code class="docutils literal notranslate"><span class="pre">[time,</span> <span class="pre">exception]</span></code> is appended to <code class="docutils literal notranslate"><span class="pre">_exceptions</span></code> instead of
+propagating.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.WebcamVideoSource.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.WebcamVideoSource.close" title="Link to this definition">¶</a></dt>
+<dd><p>Close the capture.</p>
+<p>Releases the <code class="xref py py-class docutils literal notranslate"><span class="pre">cv2.VideoCapture</span></code> (if open) and drops the
+<code class="docutils literal notranslate"><span class="pre">_nopickCapture</span></code> reference.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoTrack">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.panels.video_server.</span></span><span class="sig-name descname"><span class="pre">VideoTrack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">videoSource</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoTrack" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MediaStreamTrack</span></code></p>
+<p>Class that represents a aiortc MediaStreamTrack that serves data
+obtained from the passed videoSource. The size argument decides
+about the initial frame buffer size, if videoSource.udpateBuffer
+returns a different size, the resoolution will change.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoTrack.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'video'</span></span><a class="headerlink" href="#pbrlib.panels.video_server.VideoTrack.kind" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoTrack.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">videoSource</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoTrack.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the track.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>videoSource</strong> – The <a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a> to serve
+(default <code class="docutils literal notranslate"><span class="pre">None</span></code> -&gt; <a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource" title="pbrlib.panels.video_server.DummyVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">DummyVideoSource</span></code></a>).  Its
+<code class="docutils literal notranslate"><span class="pre">open()</span></code> method is called immediately.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoTrack.recv">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">recv</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoTrack.recv" title="Link to this definition">¶</a></dt>
+<dd><p>Produce the next video frame for the WebRTC stream.</p>
+<p>Refreshes the video source’s buffer, applies the rotate/mirror
+<code class="docutils literal notranslate"><span class="pre">transform</span></code>, the <code class="docutils literal notranslate"><span class="pre">blacklevel</span></code> clip and the <code class="docutils literal notranslate"><span class="pre">gain</span></code>
+scaling, stores the result as <code class="docutils literal notranslate"><span class="pre">videoSource.processedBuffer</span></code>
+(with <code class="docutils literal notranslate"><span class="pre">lastUpdatedProcessedBuffer</span></code> timestamp), wraps it in an
+<code class="xref py py-class docutils literal notranslate"><span class="pre">av.VideoFrame</span></code> (<code class="docutils literal notranslate"><span class="pre">rgb24</span></code> for 3-channel buffers,
+<code class="docutils literal notranslate"><span class="pre">gray8</span></code> otherwise) with VPx time base and dts/pts set to the
+elapsed time, and rate-limits to the source’s maximum framerate
+by adapting <code class="docutils literal notranslate"><span class="pre">addedDelay</span></code> (then sleeping at least 5 ms to keep
+the event loop responsive).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="xref py py-class docutils literal notranslate"><span class="pre">av.VideoFrame</span></code> to send.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.panels.video_server.</span></span><span class="sig-name descname"><span class="pre">VideoWorker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">videoSource</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceCodec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">39049</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">autostart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Instantiate this class in the foreground process, e.g. from a jupyter notebook.
+An aiohttp server is started as a background process serving the specified
+video source as an WebRTC video stream. All communication with the background
+process should be done by methods of this class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">videoSource</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceCodec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">39049</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">autostart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Create the worker (and optionally start it).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>videoSource</strong> – The <a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a> to serve
+(default <code class="docutils literal notranslate"><span class="pre">None</span></code> -&gt; <a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource" title="pbrlib.panels.video_server.DummyVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">DummyVideoSource</span></code></a>).</p></li>
+<li><p><strong>forceCodec</strong> – If given, only codecs whose mime type contains
+this substring (case-insensitive) are offered to the
+browser (default <code class="docutils literal notranslate"><span class="pre">None</span></code> -&gt; all codecs).</p></li>
+<li><p><strong>port</strong> – TCP port the aiohttp server listens on
+(default <code class="docutils literal notranslate"><span class="pre">DEFAULT_PORT</span></code> = 39049).</p></li>
+<li><p><strong>autostart</strong> – Start the background process immediately
+(default <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p></li>
+<li><p><strong>quiet</strong> – Redirect the background process’s stdout/stderr to
+<code class="docutils literal notranslate"><span class="pre">os.devnull</span></code> (default <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">multiprocessing</span></code> spawn-context process runs
+<a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.serveVideoStream" title="pbrlib.panels.video_server.VideoWorkerBackend.serveVideoStream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">VideoWorkerBackend.serveVideoStream()</span></code></a>; a duplex
+<code class="xref py py-class docutils literal notranslate"><span class="pre">multiprocessing.Pipe</span></code> connects it to this object.  All
+interaction goes through <code class="xref py py-meth docutils literal notranslate"><span class="pre">_query()</span></code> / <a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.log" title="pbrlib.panels.video_server.VideoWorker.log"><code class="xref py py-meth docutils literal notranslate"><span class="pre">log()</span></code></a>.  The
+<code class="docutils literal notranslate"><span class="pre">self.backend</span></code> attribute stays a <em>copy</em> living in the
+foreground process (only <a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.codecs" title="pbrlib.panels.video_server.VideoWorker.codecs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">codecs()</span></code></a> uses it, which needs no
+pipe).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.stop" title="Link to this definition">¶</a></dt>
+<dd><p>Terminate the background process.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.start" title="Link to this definition">¶</a></dt>
+<dd><p>Start the background process and the log-collection thread.</p>
+<p>Starts the aiohttp server process, then a background
+<code class="xref py py-class docutils literal notranslate"><span class="pre">pbrlib.para.Thread</span></code> that calls <a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.log" title="pbrlib.panels.video_server.VideoWorker.log"><code class="xref py py-meth docutils literal notranslate"><span class="pre">log()</span></code></a> every 0.5 s to
+drain the pipe and prevent buffer overflow.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.isRunning">
+<span class="sig-name descname"><span class="pre">isRunning</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.isRunning" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the background process is alive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the server process is running.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.log">
+<span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maxLines</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.log" title="Link to this definition">¶</a></dt>
+<dd><p>Drain the pipe into the log and return it as formatted lines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>maxLines</strong> – Maximum number of log entries kept; when exceeded,
+the oldest tenth is dropped and the first entry is replaced
+by <code class="docutils literal notranslate"><span class="pre">['...',</span> <span class="pre">'...']</span></code> (default <code class="docutils literal notranslate"><span class="pre">1e3</span></code>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of <code class="docutils literal notranslate"><span class="pre">'&lt;KIND&gt;</span> <span class="pre">|</span> <span class="pre">&lt;message&gt;'</span></code> strings, one per log entry,
+with long messages wrapped by the nested <code class="xref py py-func docutils literal notranslate"><span class="pre">autoWrap()</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.printLog">
+<span class="sig-name descname"><span class="pre">printLog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maxlines</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.printLog" title="Link to this definition">¶</a></dt>
+<dd><p>Print the most recent log lines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>maxlines</strong> – Number of recent lines to print (default <code class="docutils literal notranslate"><span class="pre">500</span></code>).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.codecs">
+<span class="sig-name descname"><span class="pre">codecs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.codecs" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mime types of all video codecs known to aiortc.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of codec mime type strings.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.connections">
+<span class="sig-name descname"><span class="pre">connections</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.connections" title="Link to this definition">¶</a></dt>
+<dd><p>Return the state of all active WebRTC peer connections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of dicts (one per peer connection) with the keys
+<code class="docutils literal notranslate"><span class="pre">track</span></code>, <code class="docutils literal notranslate"><span class="pre">localDescription</span></code>, <code class="docutils literal notranslate"><span class="pre">remoteDescription</span></code> and
+<code class="docutils literal notranslate"><span class="pre">connectionState</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.connectionStates">
+<span class="sig-name descname"><span class="pre">connectionStates</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.connectionStates" title="Link to this definition">¶</a></dt>
+<dd><p>Return the connection state of every active peer connection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of <code class="docutils literal notranslate"><span class="pre">connectionState</span></code> strings.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.videoStreamTracks">
+<span class="sig-name descname"><span class="pre">videoStreamTracks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.videoStreamTracks" title="Link to this definition">¶</a></dt>
+<dd><p>Return the video track of every active peer connection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of the <code class="docutils literal notranslate"><span class="pre">track</span></code> entries of the active connections
+(<a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack" title="pbrlib.panels.video_server.VideoTrack"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoTrack</span></code></a> objects); connections whose track cannot
+be retrieved yield <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">'???')</span></code> instead.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.videoStreamSources">
+<span class="sig-name descname"><span class="pre">videoStreamSources</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.videoStreamSources" title="Link to this definition">¶</a></dt>
+<dd><p>Return the video source objects behind the active tracks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of <code class="docutils literal notranslate"><span class="pre">videoSource</span></code> attributes of the tracks returned by
+<a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.videoStreamTracks" title="pbrlib.panels.video_server.VideoWorker.videoStreamTracks"><code class="xref py py-meth docutils literal notranslate"><span class="pre">videoStreamTracks()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.videoStreamErrors">
+<span class="sig-name descname"><span class="pre">videoStreamErrors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.videoStreamErrors" title="Link to this definition">¶</a></dt>
+<dd><p>Return the exceptions collected by the video source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The video source’s <code class="docutils literal notranslate"><span class="pre">_exceptions</span></code> list of
+<code class="docutils literal notranslate"><span class="pre">[time,</span> <span class="pre">exception]</span></code> pairs.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.cameraParams">
+<span class="sig-name descname"><span class="pre">cameraParams</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.cameraParams" title="Link to this definition">¶</a></dt>
+<dd><p>Return current camera and video-source parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict with the keys <code class="docutils literal notranslate"><span class="pre">'cam'</span></code> (camera class name, exposure,
+gain, gain range, <code class="docutils literal notranslate"><span class="pre">isUc480</span></code>, full resolution, blacklevel,
+hardware ROI and latest raw frame) and <code class="docutils literal notranslate"><span class="pre">'videoSource'</span></code>
+(class name, roi, transform, blacklevel, brightness, gain and
+last GUI buffer update time); empty if the source has no
+<code class="docutils literal notranslate"><span class="pre">_nopickCamera</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.latestFrame">
+<span class="sig-name descname"><span class="pre">latestFrame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.latestFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Return the latest frame as displayed in the GUI.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The last processed buffer (or <code class="docutils literal notranslate"><span class="pre">None</span></code> if not yet available).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.freshFrame">
+<span class="sig-name descname"><span class="pre">freshFrame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.freshFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Wait for and return a frame that differs from the current one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A fresh processed buffer; if nothing changes within 5 s, the
+last frame is returned (possibly with a timeout hint message).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.latestRawFrame">
+<span class="sig-name descname"><span class="pre">latestRawFrame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.latestRawFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Return the latest frame in raw camera format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera’s raw (unscaled, uncropped) latest frame.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.freshRawFrame">
+<span class="sig-name descname"><span class="pre">freshRawFrame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.freshRawFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Wait for and return a raw frame that differs from the current one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A fresh raw camera frame; if nothing changes within 5 s, the
+last raw frame is returned.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorker.show">
+<span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorker.show" title="Link to this definition">¶</a></dt>
+<dd><p>Open the video stream GUI in a web browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If the worker is not running.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.panels.video_server.</span></span><span class="sig-name descname"><span class="pre">VideoWorkerBackend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">videoSource</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceCodec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frontendPipe</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Do not this class in the foreground process, e.g. from a jupyter notebook.</p>
+<p>Runs inside the background process spawned by <a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker" title="pbrlib.panels.video_server.VideoWorker"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoWorker</span></code></a>:
+serves the video source as a WebRTC stream via an aiohttp server and
+answers the pipe commands sent by the foreground process.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">videoSource</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceCodec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frontendPipe</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the backend.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>videoSource</strong> – The <a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource" title="pbrlib.panels.video_server.GenericVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a> to serve
+(falsy -&gt; <a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource" title="pbrlib.panels.video_server.DummyVideoSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">DummyVideoSource</span></code></a>).</p></li>
+<li><p><strong>forceCodec</strong> – Optional codec name substring to force
+(default <code class="docutils literal notranslate"><span class="pre">None</span></code> -&gt; leave the choice to the browser).</p></li>
+<li><p><strong>frontendPipe</strong> – The backend end of the duplex
+<code class="xref py py-class docutils literal notranslate"><span class="pre">multiprocessing.Pipe</span></code> to the foreground process
+(default <code class="docutils literal notranslate"><span class="pre">None</span></code> -&gt; log messages are printed instead).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.index">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.index" title="Link to this definition">¶</a></dt>
+<dd><p>Serve the GUI’s <code class="docutils literal notranslate"><span class="pre">index.html</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – The aiohttp request (unused).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An HTML response with the contents of <code class="docutils literal notranslate"><span class="pre">index.html</span></code> from the
+bundled static files.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.javascript">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">javascript</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.javascript" title="Link to this definition">¶</a></dt>
+<dd><p>Serve the GUI’s <code class="docutils literal notranslate"><span class="pre">client.js</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – The aiohttp request (unused).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A JavaScript response with the contents of <code class="docutils literal notranslate"><span class="pre">client.js</span></code> from
+the bundled static files.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.offer">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">offer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.offer" title="Link to this definition">¶</a></dt>
+<dd><p>Handle a WebRTC offer from the browser and answer it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – The aiohttp request whose JSON body carries the
+browser’s SDP offer (<code class="docutils literal notranslate"><span class="pre">sdp</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A JSON response with the local SDP answer; on any exception an
+empty <code class="docutils literal notranslate"><span class="pre">{}</span></code> JSON response is returned instead.</p>
+</dd>
+</dl>
+<p>Creates an <code class="xref py py-class docutils literal notranslate"><span class="pre">aiortc.RTCPeerConnection</span></code>, adds a
+<a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack" title="pbrlib.panels.video_server.VideoTrack"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoTrack</span></code></a> of the video source, optionally forces the
+codec via <code class="docutils literal notranslate"><span class="pre">forceCodec</span></code>, registers the datachannel command
+handler, completes the offer/answer exchange and tracks the
+connection in <code class="docutils literal notranslate"><span class="pre">self.pcs</span></code> (failed/closed connections are
+discarded automatically).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.handleChannelCommands">
+<span class="sig-name descname"><span class="pre">handleChannelCommands</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.handleChannelCommands" title="Link to this definition">¶</a></dt>
+<dd><p>Execute a command received via the WebRTC datachannel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>channel</strong> – The datachannel the message arrived on (unused).</p></li>
+<li><p><strong>message</strong> – JSON-encoded message of the form
+<code class="docutils literal notranslate"><span class="pre">{&quot;command&quot;:</span> <span class="pre">&lt;name&gt;,</span> <span class="pre">&quot;args&quot;:</span> <span class="pre">{...}}</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Supports the command <code class="docutils literal notranslate"><span class="pre">'update-video-params'</span></code>, which updates
+<code class="docutils literal notranslate"><span class="pre">roi</span></code>, <code class="docutils literal notranslate"><span class="pre">transform</span></code>, <code class="docutils literal notranslate"><span class="pre">brightness</span></code> and <code class="docutils literal notranslate"><span class="pre">blacklevel</span></code> of the
+video source and applies them via
+<a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.updateSettings" title="pbrlib.panels.video_server.GenericVideoSource.updateSettings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GenericVideoSource.updateSettings()</span></code></a>; unknown commands are
+reported back as an error message.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)"><strong>Exception</strong></a> – Re-raised after being reported via <code class="docutils literal notranslate"><span class="pre">_serverSend</span></code>
+    (e.g. malformed arguments for <code class="docutils literal notranslate"><span class="pre">'update-video-params'</span></code>).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.handlePipeCommands">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handlePipeCommands</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.handlePipeCommands" title="Link to this definition">¶</a></dt>
+<dd><p>Answer the pipe commands sent by the foreground process.</p>
+<p>Runs as a task for the lifetime of the server and handles the
+commands <code class="docutils literal notranslate"><span class="pre">'active-streams'</span></code>, <code class="docutils literal notranslate"><span class="pre">'videostream-exceptions'</span></code>,
+<code class="docutils literal notranslate"><span class="pre">'latest-frame'</span></code>, <code class="docutils literal notranslate"><span class="pre">'fresh-frame'</span></code>, <code class="docutils literal notranslate"><span class="pre">'latest-raw-frame'</span></code>,
+<code class="docutils literal notranslate"><span class="pre">'fresh-raw-frame'</span></code> and <code class="docutils literal notranslate"><span class="pre">'camera-params'</span></code>; unknown commands
+are answered with <code class="docutils literal notranslate"><span class="pre">'unknown</span> <span class="pre">command=...'</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">'fresh-*'</span></code> commands poll every 0.1 s until the (subsampled
+checksum of the) frame changes, giving up after 5 s and returning
+the last frame; if the GUI buffer has not been updated at all
+during the wait, an explanatory error string is sent first.</p>
+<p>Any exception is reported via <code class="docutils literal notranslate"><span class="pre">_serverSend</span></code> with kind <code class="docutils literal notranslate"><span class="pre">'err'</span></code>
+and re-raised inside the command handler; the loop continues
+regardless and sleeps 1/20 s between iterations.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.onStartup">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">onStartup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.onStartup" title="Link to this definition">¶</a></dt>
+<dd><p>Start the pipe-command handling task.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>app</strong> – The aiohttp application (unused).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.onShutdown">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">onShutdown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.onShutdown" title="Link to this definition">¶</a></dt>
+<dd><p>Stop the command loop and close all peer connections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>app</strong> – The aiohttp application (unused).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.panels.video_server.VideoWorkerBackend.serveVideoStream">
+<span class="sig-name descname"><span class="pre">serveVideoStream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">39049</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.panels.video_server.VideoWorkerBackend.serveVideoStream" title="Link to this definition">¶</a></dt>
+<dd><p>Run the aiohttp WebRTC server (target of the background process).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>port</strong> – TCP port to listen on, bound to <code class="docutils literal notranslate"><span class="pre">localhost</span></code> only
+(default <code class="docutils literal notranslate"><span class="pre">DEFAULT_PORT</span></code> = 39049).</p></li>
+<li><p><strong>quiet</strong> – Redirect stdout/stderr to <code class="docutils literal notranslate"><span class="pre">os.devnull</span></code>
+(default <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+<p>Serves the routes <code class="docutils literal notranslate"><span class="pre">/</span></code> (GUI HTML), <code class="docutils literal notranslate"><span class="pre">/client.js</span></code> and
+<code class="docutils literal notranslate"><span class="pre">/offer</span></code> (WebRTC signaling), enables CORS for all routes and
+blocks until the server stops.  Exceptions are reported via
+<code class="docutils literal notranslate"><span class="pre">_serverSend</span></code> with kind <code class="docutils literal notranslate"><span class="pre">'err'</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="pbrlib.panels.websockets_server.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">pbrlib.panels.websockets_server</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="pbrlib.panels.monitor.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">pbrlib.panels.monitor</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Philipp Bredol
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">pbrlib.panels.video_server</a><ul>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.__init__"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.open"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.open()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.updateSettings"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.updateSettings()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.rawFrame"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.rawFrame()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.fullResolution"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.fullResolution()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.currentBufferShape"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.currentBufferShape()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.maxFramerate"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.maxFramerate()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.updateBuffer"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.updateBuffer()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.GenericVideoSource.close"><code class="docutils literal notranslate"><span class="pre">GenericVideoSource.close()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource"><code class="docutils literal notranslate"><span class="pre">DummyVideoSource</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource.fullResolution"><code class="docutils literal notranslate"><span class="pre">DummyVideoSource.fullResolution()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource.open"><code class="docutils literal notranslate"><span class="pre">DummyVideoSource.open()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.DummyVideoSource.updateBuffer"><code class="docutils literal notranslate"><span class="pre">DummyVideoSource.updateBuffer()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource"><code class="docutils literal notranslate"><span class="pre">ThorcamVideoSource</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource.__init__"><code class="docutils literal notranslate"><span class="pre">ThorcamVideoSource.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource.fullResolution"><code class="docutils literal notranslate"><span class="pre">ThorcamVideoSource.fullResolution()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource.open"><code class="docutils literal notranslate"><span class="pre">ThorcamVideoSource.open()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource.updateSettings"><code class="docutils literal notranslate"><span class="pre">ThorcamVideoSource.updateSettings()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource.updateBuffer"><code class="docutils literal notranslate"><span class="pre">ThorcamVideoSource.updateBuffer()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource.rawFrame"><code class="docutils literal notranslate"><span class="pre">ThorcamVideoSource.rawFrame()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.ThorcamVideoSource.close"><code class="docutils literal notranslate"><span class="pre">ThorcamVideoSource.close()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.WebcamVideoSource"><code class="docutils literal notranslate"><span class="pre">WebcamVideoSource</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.WebcamVideoSource.__init__"><code class="docutils literal notranslate"><span class="pre">WebcamVideoSource.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.WebcamVideoSource.open"><code class="docutils literal notranslate"><span class="pre">WebcamVideoSource.open()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.WebcamVideoSource.updateBuffer"><code class="docutils literal notranslate"><span class="pre">WebcamVideoSource.updateBuffer()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.WebcamVideoSource.close"><code class="docutils literal notranslate"><span class="pre">WebcamVideoSource.close()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack"><code class="docutils literal notranslate"><span class="pre">VideoTrack</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack.kind"><code class="docutils literal notranslate"><span class="pre">VideoTrack.kind</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack.__init__"><code class="docutils literal notranslate"><span class="pre">VideoTrack.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoTrack.recv"><code class="docutils literal notranslate"><span class="pre">VideoTrack.recv()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker"><code class="docutils literal notranslate"><span class="pre">VideoWorker</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.__init__"><code class="docutils literal notranslate"><span class="pre">VideoWorker.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.stop"><code class="docutils literal notranslate"><span class="pre">VideoWorker.stop()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.start"><code class="docutils literal notranslate"><span class="pre">VideoWorker.start()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.isRunning"><code class="docutils literal notranslate"><span class="pre">VideoWorker.isRunning()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.log"><code class="docutils literal notranslate"><span class="pre">VideoWorker.log()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.printLog"><code class="docutils literal notranslate"><span class="pre">VideoWorker.printLog()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.codecs"><code class="docutils literal notranslate"><span class="pre">VideoWorker.codecs()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.connections"><code class="docutils literal notranslate"><span class="pre">VideoWorker.connections()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.connectionStates"><code class="docutils literal notranslate"><span class="pre">VideoWorker.connectionStates()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.videoStreamTracks"><code class="docutils literal notranslate"><span class="pre">VideoWorker.videoStreamTracks()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.videoStreamSources"><code class="docutils literal notranslate"><span class="pre">VideoWorker.videoStreamSources()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.videoStreamErrors"><code class="docutils literal notranslate"><span class="pre">VideoWorker.videoStreamErrors()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.cameraParams"><code class="docutils literal notranslate"><span class="pre">VideoWorker.cameraParams()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.latestFrame"><code class="docutils literal notranslate"><span class="pre">VideoWorker.latestFrame()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.freshFrame"><code class="docutils literal notranslate"><span class="pre">VideoWorker.freshFrame()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.latestRawFrame"><code class="docutils literal notranslate"><span class="pre">VideoWorker.latestRawFrame()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.freshRawFrame"><code class="docutils literal notranslate"><span class="pre">VideoWorker.freshRawFrame()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorker.show"><code class="docutils literal notranslate"><span class="pre">VideoWorker.show()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.__init__"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.index"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.index()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.javascript"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.javascript()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.offer"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.offer()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.handleChannelCommands"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.handleChannelCommands()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.handlePipeCommands"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.handlePipeCommands()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.onStartup"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.onStartup()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.onShutdown"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.onShutdown()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.panels.video_server.VideoWorkerBackend.serveVideoStream"><code class="docutils literal notranslate"><span class="pre">VideoWorkerBackend.serveVideoStream()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=39578acf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

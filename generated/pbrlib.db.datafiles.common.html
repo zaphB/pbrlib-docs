@@ -1,0 +1,1175 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="pbrlib.db.datafiles.noise" href="pbrlib.db.datafiles.noise.html"><link rel="prev" title="pbrlib.db.datafiles.comment" href="pbrlib.db.datafiles.comment.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>pbrlib.db.datafiles.common - pbrlib documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">pbrlib documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">pbrlib documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><input aria-label="Toggle navigation of User guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/db.html">Data files and spectra with pbrlib.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/devices.html">Devices and instrument connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/experiments.html">Measurement runs and resonance tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/filt.html">Filtering, peak detection, and resonance fits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/io.html">Input and output with pbrlib.io</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/materials.html">Material properties with pbrlib.materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/para.html">Processes, threads, and locks with pbrlib.para</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/quick-tour.html">Quick tour of pbrlib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/solve.html">Solving Euler–Bernoulli beams and damping models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/tune.html">Tuning studies and colormap plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/utils.html">Utilities: grids, iteration, conditions, and parsing</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="pbrlib.html">pbrlib</a><input aria-label="Toggle navigation of pbrlib" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.cfg.html">pbrlib.cfg</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="pbrlib.db.html">pbrlib.db</a><input aria-label="Toggle navigation of pbrlib.db" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.analyzed.html">pbrlib.db.analyzed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.analyzer.html">pbrlib.db.analyzer</a></li>
+<li class="toctree-l4 current has-children"><a class="reference internal" href="pbrlib.db.datafiles.html">pbrlib.db.datafiles</a><input aria-label="Toggle navigation of pbrlib.db.datafiles" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.autofocus.html">pbrlib.db.datafiles.autofocus</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.background.html">pbrlib.db.datafiles.background</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.comment.html">pbrlib.db.datafiles.comment</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">pbrlib.db.datafiles.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.noise.html">pbrlib.db.datafiles.noise</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.spectra.html">pbrlib.db.datafiles.spectra</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.sweep.html">pbrlib.db.datafiles.sweep</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.tracked_resonances.html">pbrlib.db.datafiles.tracked_resonances</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.diary.html">pbrlib.db.diary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.journal.html">pbrlib.db.journal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.matlab_file.html">pbrlib.db.matlab_file</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.devices.html">pbrlib.devices</a><input aria-label="Toggle navigation of pbrlib.devices" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.alicat_mfc.html">pbrlib.devices.alicat_mfc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.arduino.html">pbrlib.devices.arduino</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.attenuator.html">pbrlib.devices.attenuator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.atto.html">pbrlib.devices.atto</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.atto_ether.html">pbrlib.devices.atto_ether</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.attoman.html">pbrlib.devices.attoman</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.cobolt_laser.html">pbrlib.devices.cobolt_laser</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.devices.external_drivers.html">pbrlib.devices.external_drivers</a><input aria-label="Toggle navigation of pbrlib.devices.external_drivers" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.devices.external_drivers.TLPM.html">pbrlib.devices.external_drivers.TLPM</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.gamma_vacuum_pump.html">pbrlib.devices.gamma_vacuum_pump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.generic_positioner.html">pbrlib.devices.generic_positioner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.generic_vna.html">pbrlib.devices.generic_vna</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.keithly2182a.html">pbrlib.devices.keithly2182a</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.keithly6430.html">pbrlib.devices.keithly6430</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.korad.html">pbrlib.devices.korad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.laserpowercontrol_class.html">pbrlib.devices.laserpowercontrol_class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.peaktech2040.html">pbrlib.devices.peaktech2040</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.pfeiffer_pump.html">pbrlib.devices.pfeiffer_pump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.powermeter_visa_wrapper.html">pbrlib.devices.powermeter_visa_wrapper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.ppms.html">pbrlib.devices.ppms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.redpitaya.html">pbrlib.devices.redpitaya</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.sa.html">pbrlib.devices.sa</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_camera.html">pbrlib.devices.thorlabs_camera</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_positioner.html">pbrlib.devices.thorlabs_positioner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_powermeter.html">pbrlib.devices.thorlabs_powermeter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.visautils.html">pbrlib.devices.visautils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.vna.html">pbrlib.devices.vna</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.zinst.html">pbrlib.devices.zinst</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.zvna.html">pbrlib.devices.zvna</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.experiments.html">pbrlib.experiments</a><input aria-label="Toggle navigation of pbrlib.experiments" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.adr_helper.html">pbrlib.experiments.adr_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.camera_positioning_helper.html">pbrlib.experiments.camera_positioning_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.focus_helper.html">pbrlib.experiments.focus_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.generic_experiment.html">pbrlib.experiments.generic_experiment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.lab_pc_services.html">pbrlib.experiments.lab_pc_services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.monitor_helper.html">pbrlib.experiments.monitor_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.piezo_helper.html">pbrlib.experiments.piezo_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.pl_measurement_run.html">pbrlib.experiments.pl_measurement_run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.position_scan_helper.html">pbrlib.experiments.position_scan_helper</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.html">pbrlib.experiments.resonance_tracker</a><input aria-label="Toggle navigation of pbrlib.experiments.resonance_tracker" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.common.html">pbrlib.experiments.resonance_tracker.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.storing_resonance_tracker.html">pbrlib.experiments.resonance_tracker.storing_resonance_tracker</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_helper.html">pbrlib.experiments.spectra_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_measurement_run.html">pbrlib.experiments.spectra_measurement_run</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.html">pbrlib.filt</a><input aria-label="Toggle navigation of pbrlib.filt" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.euler_bernoulli_detector.html">pbrlib.filt.euler_bernoulli_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.filtering.html">pbrlib.filt.filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fit_collection.html">pbrlib.filt.fit_collection</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.fits.html">pbrlib.filt.fits</a><input aria-label="Toggle navigation of pbrlib.filt.fits" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.common.html">pbrlib.filt.fits.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_fit.html">pbrlib.filt.fits.duffing_spectrum_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_power_sweep_fit.html">pbrlib.filt.fits.duffing_spectrum_power_sweep_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.ebb_dilu_fit.html">pbrlib.filt.fits.ebb_dilu_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.fano_fit.html">pbrlib.filt.fits.fano_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.linear_resonance_peak_fit.html">pbrlib.filt.fits.linear_resonance_peak_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.ringdown_fit.html">pbrlib.filt.fits.ringdown_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.uncertain.html">pbrlib.filt.fits.uncertain</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fourier.html">pbrlib.filt.fourier</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.intervals.html">pbrlib.filt.intervals</a><input aria-label="Toggle navigation of pbrlib.filt.intervals" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.common.html">pbrlib.filt.intervals.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.detect_flyax.html">pbrlib.filt.intervals.detect_flyax</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.detect_rolling_median.html">pbrlib.filt.intervals.detect_rolling_median</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.mode_number_detector.html">pbrlib.filt.mode_number_detector</a><input aria-label="Toggle navigation of pbrlib.filt.mode_number_detector" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.branch_detector.html">pbrlib.filt.mode_number_detector.branch_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.ebb_detector.html">pbrlib.filt.mode_number_detector.ebb_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.guessed_detector.html">pbrlib.filt.mode_number_detector.guessed_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.hopping_detector.html">pbrlib.filt.mode_number_detector.hopping_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.mode_collection.html">pbrlib.filt.mode_number_detector.mode_collection</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.spectra.html">pbrlib.filt.spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.full.html">pbrlib.full</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.gen.html">pbrlib.gen</a><input aria-label="Toggle navigation of pbrlib.gen" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.duffing_resonance.html">pbrlib.gen.duffing_resonance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.linear_resonance.html">pbrlib.gen.linear_resonance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.patterns.html">pbrlib.gen.patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.io.html">pbrlib.io</a><input aria-label="Toggle navigation of pbrlib.io" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.calen_contact.html">pbrlib.io.calen_contact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.file.html">pbrlib.io.file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.hdf5_storage.html">pbrlib.io.hdf5_storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.parsing.html">pbrlib.io.parsing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.plotting.html">pbrlib.io.plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.pretty.html">pbrlib.io.pretty</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.tele.html">pbrlib.io.tele</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.warp.html">pbrlib.io.warp</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.materials.html">pbrlib.materials</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.panels.html">pbrlib.panels</a><input aria-label="Toggle navigation of pbrlib.panels" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.flask_server.html">pbrlib.panels.flask_server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.microscope.html">pbrlib.panels.microscope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.monitor.html">pbrlib.panels.monitor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.video_server.html">pbrlib.panels.video_server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.websockets_server.html">pbrlib.panels.websockets_server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.para.html">pbrlib.para</a><input aria-label="Toggle navigation of pbrlib.para" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.locks.html">pbrlib.para.locks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.processes.html">pbrlib.para.processes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.threads.html">pbrlib.para.threads</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.solve.html">pbrlib.solve</a><input aria-label="Toggle navigation of pbrlib.solve" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.ebb_solver.html">pbrlib.solve.ebb_solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.generic_solver.html">pbrlib.solve.generic_solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.mechanics_losses.html">pbrlib.solve.mechanics_losses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.wilson_rae_dilution.html">pbrlib.solve.wilson_rae_dilution</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.tune.html">pbrlib.tune</a><input aria-label="Toggle navigation of pbrlib.tune" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.tune.tuning_plot.html">pbrlib.tune.tuning_plot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.tune.tuning_study.html">pbrlib.tune.tuning_study</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.utils.html">pbrlib.utils</a><input aria-label="Toggle navigation of pbrlib.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.io.html">pbrlib.utils.io</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.iterators.html">pbrlib.utils.iterators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.local_file_cache.html">pbrlib.utils.local_file_cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.notebook_hacks.html">pbrlib.utils.notebook_hacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.parsing.html">pbrlib.utils.parsing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.plotting.html">pbrlib.utils.plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.scripting.html">pbrlib.utils.scripting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.share.html">pbrlib.utils.share</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.structures.html">pbrlib.utils.structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.timing.html">pbrlib.utils.timing</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.vision.html">pbrlib.vision</a><input aria-label="Toggle navigation of pbrlib.vision" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.vision.image.html">pbrlib.vision.image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.vision.image_stack.html">pbrlib.vision.image_stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.cfg.html">pbrlib.cfg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.materials.html">pbrlib.materials</a></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="pbrlib.db.html">pbrlib.db</a><input aria-label="Toggle navigation of pbrlib.db" checked="" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.analyzed.html">pbrlib.db.analyzed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.analyzer.html">pbrlib.db.analyzer</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="pbrlib.db.datafiles.html">pbrlib.db.datafiles</a><input aria-label="Toggle navigation of pbrlib.db.datafiles" checked="" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.autofocus.html">pbrlib.db.datafiles.autofocus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.background.html">pbrlib.db.datafiles.background</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.comment.html">pbrlib.db.datafiles.comment</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">pbrlib.db.datafiles.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.noise.html">pbrlib.db.datafiles.noise</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.spectra.html">pbrlib.db.datafiles.spectra</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.sweep.html">pbrlib.db.datafiles.sweep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.tracked_resonances.html">pbrlib.db.datafiles.tracked_resonances</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.diary.html">pbrlib.db.diary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.journal.html">pbrlib.db.journal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.matlab_file.html">pbrlib.db.matlab_file</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.devices.html">pbrlib.devices</a><input aria-label="Toggle navigation of pbrlib.devices" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.alicat_mfc.html">pbrlib.devices.alicat_mfc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.arduino.html">pbrlib.devices.arduino</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.attenuator.html">pbrlib.devices.attenuator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.atto.html">pbrlib.devices.atto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.atto_ether.html">pbrlib.devices.atto_ether</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.attoman.html">pbrlib.devices.attoman</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.cobolt_laser.html">pbrlib.devices.cobolt_laser</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.devices.external_drivers.html">pbrlib.devices.external_drivers</a><input aria-label="Toggle navigation of pbrlib.devices.external_drivers" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.external_drivers.TLPM.html">pbrlib.devices.external_drivers.TLPM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.gamma_vacuum_pump.html">pbrlib.devices.gamma_vacuum_pump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.generic_positioner.html">pbrlib.devices.generic_positioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.generic_vna.html">pbrlib.devices.generic_vna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.keithly2182a.html">pbrlib.devices.keithly2182a</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.keithly6430.html">pbrlib.devices.keithly6430</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.korad.html">pbrlib.devices.korad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.laserpowercontrol_class.html">pbrlib.devices.laserpowercontrol_class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.peaktech2040.html">pbrlib.devices.peaktech2040</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.pfeiffer_pump.html">pbrlib.devices.pfeiffer_pump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.powermeter_visa_wrapper.html">pbrlib.devices.powermeter_visa_wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.ppms.html">pbrlib.devices.ppms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.redpitaya.html">pbrlib.devices.redpitaya</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.sa.html">pbrlib.devices.sa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_camera.html">pbrlib.devices.thorlabs_camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_positioner.html">pbrlib.devices.thorlabs_positioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_powermeter.html">pbrlib.devices.thorlabs_powermeter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.visautils.html">pbrlib.devices.visautils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.vna.html">pbrlib.devices.vna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.zinst.html">pbrlib.devices.zinst</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.zvna.html">pbrlib.devices.zvna</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.experiments.html">pbrlib.experiments</a><input aria-label="Toggle navigation of pbrlib.experiments" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.adr_helper.html">pbrlib.experiments.adr_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.camera_positioning_helper.html">pbrlib.experiments.camera_positioning_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.focus_helper.html">pbrlib.experiments.focus_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.generic_experiment.html">pbrlib.experiments.generic_experiment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.lab_pc_services.html">pbrlib.experiments.lab_pc_services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.monitor_helper.html">pbrlib.experiments.monitor_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.piezo_helper.html">pbrlib.experiments.piezo_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.pl_measurement_run.html">pbrlib.experiments.pl_measurement_run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.position_scan_helper.html">pbrlib.experiments.position_scan_helper</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.html">pbrlib.experiments.resonance_tracker</a><input aria-label="Toggle navigation of pbrlib.experiments.resonance_tracker" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.common.html">pbrlib.experiments.resonance_tracker.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.storing_resonance_tracker.html">pbrlib.experiments.resonance_tracker.storing_resonance_tracker</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_helper.html">pbrlib.experiments.spectra_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_measurement_run.html">pbrlib.experiments.spectra_measurement_run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.common.html">pbrlib.experiments.spectra_helper.common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.interval_logic.html">pbrlib.experiments.spectra_helper.interval_logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.power_logic.html">pbrlib.experiments.spectra_helper.power_logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.spectra_helper.html">pbrlib.experiments.spectra_helper.spectra_helper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.common.html">pbrlib.experiments.spectra_helper_v2.common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.recorder_worker.html">pbrlib.experiments.spectra_helper_v2.recorder_worker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2.spectra_helper_v2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.full.html">pbrlib.full</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.filt.html">pbrlib.filt</a><input aria-label="Toggle navigation of pbrlib.filt" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.euler_bernoulli_detector.html">pbrlib.filt.euler_bernoulli_detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.filtering.html">pbrlib.filt.filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.fit_collection.html">pbrlib.filt.fit_collection</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.fits.html">pbrlib.filt.fits</a><input aria-label="Toggle navigation of pbrlib.filt.fits" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.common.html">pbrlib.filt.fits.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_fit.html">pbrlib.filt.fits.duffing_spectrum_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_power_sweep_fit.html">pbrlib.filt.fits.duffing_spectrum_power_sweep_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.ebb_dilu_fit.html">pbrlib.filt.fits.ebb_dilu_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.fano_fit.html">pbrlib.filt.fits.fano_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.linear_resonance_peak_fit.html">pbrlib.filt.fits.linear_resonance_peak_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.ringdown_fit.html">pbrlib.filt.fits.ringdown_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.uncertain.html">pbrlib.filt.fits.uncertain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.fourier.html">pbrlib.filt.fourier</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.intervals.html">pbrlib.filt.intervals</a><input aria-label="Toggle navigation of pbrlib.filt.intervals" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.common.html">pbrlib.filt.intervals.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.detect_flyax.html">pbrlib.filt.intervals.detect_flyax</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.detect_rolling_median.html">pbrlib.filt.intervals.detect_rolling_median</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.mode_number_detector.html">pbrlib.filt.mode_number_detector</a><input aria-label="Toggle navigation of pbrlib.filt.mode_number_detector" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.branch_detector.html">pbrlib.filt.mode_number_detector.branch_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.ebb_detector.html">pbrlib.filt.mode_number_detector.ebb_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.guessed_detector.html">pbrlib.filt.mode_number_detector.guessed_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.hopping_detector.html">pbrlib.filt.mode_number_detector.hopping_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.mode_collection.html">pbrlib.filt.mode_number_detector.mode_collection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.spectra.html">pbrlib.filt.spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.gen.html">pbrlib.gen</a><input aria-label="Toggle navigation of pbrlib.gen" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.duffing_resonance.html">pbrlib.gen.duffing_resonance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.linear_resonance.html">pbrlib.gen.linear_resonance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.patterns.html">pbrlib.gen.patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.io.html">pbrlib.io</a><input aria-label="Toggle navigation of pbrlib.io" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.calen_contact.html">pbrlib.io.calen_contact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.file.html">pbrlib.io.file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.hdf5_storage.html">pbrlib.io.hdf5_storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.parsing.html">pbrlib.io.parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.plotting.html">pbrlib.io.plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.pretty.html">pbrlib.io.pretty</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.tele.html">pbrlib.io.tele</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.warp.html">pbrlib.io.warp</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.panels.html">pbrlib.panels</a><input aria-label="Toggle navigation of pbrlib.panels" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.flask_server.html">pbrlib.panels.flask_server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.microscope.html">pbrlib.panels.microscope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.monitor.html">pbrlib.panels.monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.video_server.html">pbrlib.panels.video_server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.websockets_server.html">pbrlib.panels.websockets_server</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.para.html">pbrlib.para</a><input aria-label="Toggle navigation of pbrlib.para" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.locks.html">pbrlib.para.locks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.processes.html">pbrlib.para.processes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.threads.html">pbrlib.para.threads</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.solve.html">pbrlib.solve</a><input aria-label="Toggle navigation of pbrlib.solve" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.ebb_solver.html">pbrlib.solve.ebb_solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.generic_solver.html">pbrlib.solve.generic_solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.mechanics_losses.html">pbrlib.solve.mechanics_losses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.wilson_rae_dilution.html">pbrlib.solve.wilson_rae_dilution</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.tune.html">pbrlib.tune</a><input aria-label="Toggle navigation of pbrlib.tune" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.tune.tuning_plot.html">pbrlib.tune.tuning_plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.tune.tuning_study.html">pbrlib.tune.tuning_study</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.utils.html">pbrlib.utils</a><input aria-label="Toggle navigation of pbrlib.utils" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.io.html">pbrlib.utils.io</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.iterators.html">pbrlib.utils.iterators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.local_file_cache.html">pbrlib.utils.local_file_cache</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.notebook_hacks.html">pbrlib.utils.notebook_hacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.parsing.html">pbrlib.utils.parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.plotting.html">pbrlib.utils.plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.scripting.html">pbrlib.utils.scripting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.share.html">pbrlib.utils.share</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.structures.html">pbrlib.utils.structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.timing.html">pbrlib.utils.timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.vision.html">pbrlib.vision</a><input aria-label="Toggle navigation of pbrlib.vision" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.vision.image.html">pbrlib.vision.image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.vision.image_stack.html">pbrlib.vision.image_stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-pbrlib.db.datafiles.common">
+<span id="pbrlib-db-datafiles-common"></span><h1>pbrlib.db.datafiles.common<a class="headerlink" href="#module-pbrlib.db.datafiles.common" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Toplevel modules in <code class="docutils literal notranslate"><span class="pre">pbrlib</span></code> typically re-export all names from their
+respective submodules using star-imports (e.g., <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.submodule</span> <span class="pre">import</span> <span class="pre">*</span></code>).</p>
+<p>This provides two primary ways to access the library:</p>
+<ul class="simple">
+<li><p><strong>Module-based import</strong>: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pbrlib</span> <span class="pre">import</span> <span class="pre">io</span></code>. This keeps the namespace
+clean and avoids naming collisions. The disadvantage is that each required
+submodule must be imported separately.</p></li>
+<li><p><strong>Full-namespace import</strong>: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pbrlib.full</span> <span class="pre">import</span> <span class="pre">*</span></code>. This provides
+maximum convenience: commonly used tools, including NumPy and Matplotlib,
+are available globally, making it ideal for interactive notebooks. The
+disadvantage is that it pollutes the global namespace and can cause naming
+collisions in larger scripts.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">pbrlib.full</span></code> module acts as a convenience aggregator that imports
+all major submodules and common third-party dependencies into a single
+namespace.</p>
+</div>
+<p>Base class and machinery for measurement datafiles.</p>
+<p>Measurement results are stored as pickle files (one
+<code class="docutils literal notranslate"><span class="pre">AbstractDatafile</span></code> subclass per result kind, e.g. <code class="docutils literal notranslate"><span class="pre">SpectraData</span></code>).
+This module provides</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">AbstractDatafile</span></code> – the common base: creation from a
+measurement run (writable) or from disk (read-only, with lazy
+attribute loading), logging, pkl/hdf5/csv export and the cached
+<code class="docutils literal notranslate"><span class="pre">_length</span></code>/<code class="docutils literal notranslate"><span class="pre">_string</span></code>/subclass cache attributes,</p></li>
+<li><p>the module-global lazy-loading cache (<code class="docutils literal notranslate"><span class="pre">_LAZYLOADING_QUEUE</span></code>) that
+keeps recently read attribute dicts in memory (bounded by
+<code class="docutils literal notranslate"><span class="pre">setDatafileCacheMaxMemory</span></code>),</p></li>
+<li><p>the background save-thread pool (<code class="docutils literal notranslate"><span class="pre">_SAVE_THREADS</span></code>, bounded by
+<code class="docutils literal notranslate"><span class="pre">_MAX_SAVE_THREAD_COUNT</span></code>) used by <code class="docutils literal notranslate"><span class="pre">AbstractDatafile.save</span></code>,</p></li>
+<li><p>filename helpers (<code class="docutils literal notranslate"><span class="pre">getDataFilename</span></code>, <code class="docutils literal notranslate"><span class="pre">dataFiles</span></code>).</p></li>
+</ul>
+<p>The module constants <code class="docutils literal notranslate"><span class="pre">DATAFILE_SUFFIX</span></code> (<code class="docutils literal notranslate"><span class="pre">'.pkl'</span></code>),
+<code class="docutils literal notranslate"><span class="pre">LAZYFILE_SUFFIX</span></code> (<code class="docutils literal notranslate"><span class="pre">'.pkl.lazy'</span></code>) and <code class="docutils literal notranslate"><span class="pre">COMMENTFILE_SUFFIX</span></code>
+(<code class="docutils literal notranslate"><span class="pre">'_comment.txt'</span></code>) define the file suffixes used across the
+datafile subpackage.</p>
+<p>API documentation: <a class="reference external" href="https://zaphb.github.io/pbrlib-docs/generated/pbrlib.db.datafiles.common.html">https://zaphb.github.io/pbrlib-docs/generated/pbrlib.db.datafiles.common.html</a></p>
+<p class="rubric">Functions</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.db.datafiles.common.awaitAllSaveThreadsDone" title="pbrlib.db.datafiles.common.awaitAllSaveThreadsDone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">awaitAllSaveThreadsDone</span></code></a>()</p></td>
+<td><p>Wait until all background save threads finished.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pbrlib.db.datafiles.common.createParamSnapshot" title="pbrlib.db.datafiles.common.createParamSnapshot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createParamSnapshot</span></code></a>(param)</p></td>
+<td><p>Create a snapshot dict of one measurement parameter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.db.datafiles.common.dataFiles" title="pbrlib.db.datafiles.common.dataFiles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataFiles</span></code></a>(dirname)</p></td>
+<td><p>Return the pickle datafiles of a directory.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pbrlib.db.datafiles.common.getDataFilename" title="pbrlib.db.datafiles.common.getDataFilename"><code class="xref py py-obj docutils literal notranslate"><span class="pre">getDataFilename</span></code></a>(dirname[, baseName, suffix])</p></td>
+<td><p>Generate a unique timestamped datafile name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.db.datafiles.common.getDatafileCacheMemorySize" title="pbrlib.db.datafiles.common.getDatafileCacheMemorySize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">getDatafileCacheMemorySize</span></code></a>()</p></td>
+<td><p>Return the estimated memory consumption of the lazy-loading cache.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pbrlib.db.datafiles.common.getLazyLoadingQueueStatus" title="pbrlib.db.datafiles.common.getLazyLoadingQueueStatus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">getLazyLoadingQueueStatus</span></code></a>()</p></td>
+<td><p>Return the status of the global lazy-loading cache.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.db.datafiles.common.setDatafileCacheMaxMemory" title="pbrlib.db.datafiles.common.setDatafileCacheMaxMemory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDatafileCacheMaxMemory</span></code></a>(maxSizeInBytes)</p></td>
+<td><p>Set the memory budget of the global lazy-loading cache.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile" title="pbrlib.db.datafiles.common.AbstractDatafile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AbstractDatafile</span></code></a>([dontUse, measurementRun, ...])</p></td>
+<td><p>Base class for measurement datafiles.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.awaitAllSaveThreadsDone">
+<span class="sig-prename descclassname"><span class="pre">pbrlib.db.datafiles.common.</span></span><span class="sig-name descname"><span class="pre">awaitAllSaveThreadsDone</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.awaitAllSaveThreadsDone" title="Link to this definition">¶</a></dt>
+<dd><p>Wait until all background save threads finished.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.getDatafileCacheMemorySize">
+<span class="sig-prename descclassname"><span class="pre">pbrlib.db.datafiles.common.</span></span><span class="sig-name descname"><span class="pre">getDatafileCacheMemorySize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.getDatafileCacheMemorySize" title="Link to this definition">¶</a></dt>
+<dd><p>Return the estimated memory consumption of the lazy-loading cache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The total on-disk size (bytes) of all attribute dicts currently
+cached, multiplied by five – the approximate ratio between
+pickle-file size and in-memory size (see the comment above).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.getLazyLoadingQueueStatus">
+<span class="sig-prename descclassname"><span class="pre">pbrlib.db.datafiles.common.</span></span><span class="sig-name descname"><span class="pre">getLazyLoadingQueueStatus</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.getLazyLoadingQueueStatus" title="Link to this definition">¶</a></dt>
+<dd><p>Return the status of the global lazy-loading cache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict with the keys <code class="docutils literal notranslate"><span class="pre">'maximum</span> <span class="pre">length'</span></code>, <code class="docutils literal notranslate"><span class="pre">'current</span> <span class="pre">length'</span></code>,
+<code class="docutils literal notranslate"><span class="pre">'maximum</span> <span class="pre">size'</span></code> and <code class="docutils literal notranslate"><span class="pre">'current</span> <span class="pre">size'</span></code> (the latter two in
+bytes of pickle-file size).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.setDatafileCacheMaxMemory">
+<span class="sig-prename descclassname"><span class="pre">pbrlib.db.datafiles.common.</span></span><span class="sig-name descname"><span class="pre">setDatafileCacheMaxMemory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maxSizeInBytes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.setDatafileCacheMaxMemory" title="Link to this definition">¶</a></dt>
+<dd><p>Set the memory budget of the global lazy-loading cache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>maxSizeInBytes</strong> – Desired maximum in-memory size in bytes;
+divided by five (the approximate ratio between pickle-file
+size and in-memory size, see the comment below) to obtain the
+on-disk budget.  The maximum queue length is derived as
+<code class="docutils literal notranslate"><span class="pre">int(max(1e3,</span> <span class="pre">1e-4*maxSizeInBytes/5))</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.getDataFilename">
+<span class="sig-prename descclassname"><span class="pre">pbrlib.db.datafiles.common.</span></span><span class="sig-name descname"><span class="pre">getDataFilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dirname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pkl'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.getDataFilename" title="Link to this definition">¶</a></dt>
+<dd><p>Generate a unique timestamped datafile name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dirname</strong> – Directory whose existing file names are checked for
+timestamp collisions (a missing directory is treated as
+empty).</p></li>
+<li><p><strong>baseName</strong> – Base name of the file; defaults to <code class="docutils literal notranslate"><span class="pre">'data'</span></code>.</p></li>
+<li><p><strong>suffix</strong> – File suffix appended after a dot; <code class="docutils literal notranslate"><span class="pre">None</span></code> omits it.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A file name of the form
+<code class="docutils literal notranslate"><span class="pre">'&lt;YYYY-mm-dd_HH-MM-SS&gt;_&lt;baseName&gt;.&lt;suffix&gt;'</span></code> whose timestamp
+does not occur in any existing file name of <code class="docutils literal notranslate"><span class="pre">dirname</span></code>;
+collisions are retried (up to 100 times with 0.1 s pauses).</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If no collision-free name could be generated.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.dataFiles">
+<span class="sig-prename descclassname"><span class="pre">pbrlib.db.datafiles.common.</span></span><span class="sig-name descname"><span class="pre">dataFiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dirname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.dataFiles" title="Link to this definition">¶</a></dt>
+<dd><p>Return the pickle datafiles of a directory.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dirname</strong> – Directory to scan.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of paths (<code class="docutils literal notranslate"><span class="pre">dirname</span> <span class="pre">+</span> <span class="pre">'/'</span> <span class="pre">+</span> <span class="pre">name</span></code>) of all entries whose
+name ends in <code class="docutils literal notranslate"><span class="pre">'.pkl'</span></code> (the value of <code class="docutils literal notranslate"><span class="pre">DATAFILE_SUFFIX</span></code>).</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">dirname</span></code> does not exist or is not a directory
+    (not checked beforehand).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.createParamSnapshot">
+<span class="sig-prename descclassname"><span class="pre">pbrlib.db.datafiles.common.</span></span><span class="sig-name descname"><span class="pre">createParamSnapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.createParamSnapshot" title="Link to this definition">¶</a></dt>
+<dd><p>Create a snapshot dict of one measurement parameter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>param</strong> – Parameter object providing <code class="docutils literal notranslate"><span class="pre">label()</span></code>, <code class="docutils literal notranslate"><span class="pre">setpoint()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">get()</span></code> and <code class="docutils literal notranslate"><span class="pre">isStable()</span></code> (see
+<code class="xref py py-class docutils literal notranslate"><span class="pre">pbrlib.experiments.generic_experiment.Parameter</span></code>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict with the keys <code class="docutils literal notranslate"><span class="pre">'label'</span></code>, <code class="docutils literal notranslate"><span class="pre">'setpoint'</span></code>, <code class="docutils literal notranslate"><span class="pre">'value'</span></code> and
+<code class="docutils literal notranslate"><span class="pre">'isStable'</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.db.datafiles.common.</span></span><span class="sig-name descname"><span class="pre">AbstractDatafile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dontUse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurementRun</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrDict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lazyAttrs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Base class for measurement datafiles.</p>
+<p>A datafile stores the results of one measurement kind as a pickle
+file plus optional csv/hdf5 exports.  It is created either from a
+measurement run (writable; directory, file name and save flags
+are taken from the run) or from an existing file / attribute dict
+(read-only).  Read-only datafiles load their attributes lazily
+from the global lazy-loading cache (see <code class="docutils literal notranslate"><span class="pre">_getAttrDictFromFile</span></code>
+and <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code>).</p>
+<p>Subclasses implement the content hooks <code class="docutils literal notranslate"><span class="pre">_len</span></code>, <code class="docutils literal notranslate"><span class="pre">_str</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_updateCacheAttrs</span></code>, <code class="docutils literal notranslate"><span class="pre">_saveAsCsv</span></code> and <code class="docutils literal notranslate"><span class="pre">plot</span></code>, and declare
+lazy attributes via the <code class="docutils literal notranslate"><span class="pre">lazyAttrs</span></code> constructor argument.  The
+base class provides logging (<code class="docutils literal notranslate"><span class="pre">log</span></code>/<code class="docutils literal notranslate"><span class="pre">getLog</span></code>/<code class="docutils literal notranslate"><span class="pre">printLog</span></code>),
+saving (<code class="docutils literal notranslate"><span class="pre">save</span></code>/<code class="docutils literal notranslate"><span class="pre">_save</span></code> in pkl, hdf5 and csv formats),
+parameter-snapshot accessors (<code class="docutils literal notranslate"><span class="pre">keys</span></code>/<code class="docutils literal notranslate"><span class="pre">get</span></code>/<code class="docutils literal notranslate"><span class="pre">label</span></code>/
+<code class="docutils literal notranslate"><span class="pre">setpoint</span></code>) and the cached <code class="docutils literal notranslate"><span class="pre">_length</span></code>/<code class="docutils literal notranslate"><span class="pre">_string</span></code> attributes
+behind <code class="docutils literal notranslate"><span class="pre">__len__</span></code>/<code class="docutils literal notranslate"><span class="pre">__str__</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dontUse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurementRun</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrDict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lazyAttrs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the AbstractDatafile instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dontUse</strong> – Positional guard – passing anything positionally
+raises (measurement files must be created with keyword
+arguments).</p></li>
+<li><p><strong>measurementRun</strong> – The <code class="xref py py-class docutils literal notranslate"><span class="pre">pbrlib.experiments.GenericMeasurementRun</span></code>
+this datafile is created for; the datafile is writable and
+takes directory (<code class="docutils literal notranslate"><span class="pre">getDataDirectory()</span></code>), parameter snapshot
+(<code class="docutils literal notranslate"><span class="pre">getStateVector()</span></code>), file name and the <code class="docutils literal notranslate"><span class="pre">savePkl</span></code>/
+<code class="docutils literal notranslate"><span class="pre">saveCsv</span></code>/<code class="docutils literal notranslate"><span class="pre">saveHdf5</span></code> flags from the run.</p></li>
+<li><p><strong>filename</strong> – Path of an existing file to load (read-only).</p></li>
+<li><p><strong>attrDict</strong> – Pre-loaded attribute dict (e.g. from the
+lazy-loading cache); the datafile is read-only and the dict
+is applied to <code class="docutils literal notranslate"><span class="pre">__dict__</span></code> (lazy attributes are skipped).</p></li>
+<li><p><strong>lazyAttrs</strong> – Attribute names that are not stored eagerly when
+loaded from disk but resolved on access (<code class="docutils literal notranslate"><span class="pre">'_log'</span></code> is
+always lazy).  Note: the list default is only read, never
+modified.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">dontUse</span></code> is not None.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If neither <code class="docutils literal notranslate"><span class="pre">measurementRun</span></code>, <code class="docutils literal notranslate"><span class="pre">attrDict</span></code> nor
+    an existing <code class="docutils literal notranslate"><span class="pre">filename</span></code> is given.</p></li>
+</ul>
+</dd>
+</dl>
+<p>NOTE: datafiles from v2.4 and older carry a <code class="docutils literal notranslate"><span class="pre">baseDir</span></code>
+attribute instead of <code class="docutils literal notranslate"><span class="pre">dirname</span></code>; it is mapped to <code class="docutils literal notranslate"><span class="pre">dirname</span></code>
+for compatibility (see the comment in the body).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.log">
+<span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">msg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.log" title="Link to this definition">¶</a></dt>
+<dd><p>Append entries to the datafile log.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*msg</strong> – Objects to log; all messages of one call are joined
+into a single string (newline-separated) and stored with
+the current time.  Entries may carry a leading thread tag
+(see <code class="docutils literal notranslate"><span class="pre">getLog</span></code>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.getLog">
+<span class="sig-name descname"><span class="pre">getLog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestampFormat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'%d.%m.%Y</span> <span class="pre">%H:%M:%S.%f'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupByThread</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxColWidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">120</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.getLog" title="Link to this definition">¶</a></dt>
+<dd><p>Prepare the log as a formatted string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timestampFormat</strong> – <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.datetime</span></code></a> <code class="docutils literal notranslate"><span class="pre">strftime</span></code>
+format for the entry timestamps.</p></li>
+<li><p><strong>groupByThread</strong> – If True, entries are grouped by the thread
+that logged them (recognized via a leading
+<code class="docutils literal notranslate"><span class="pre">'(t_&lt;hex&gt;)'</span></code> tag, which is stripped from the message),
+one section per thread sorted by its latest entry;
+otherwise only the <code class="docutils literal notranslate"><span class="pre">'(main)'</span></code> thread’s log is returned.</p></li>
+<li><p><strong>maxColWidth</strong> – Lines longer than this are word-wrapped
+(continuation lines indented by two spaces).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The formatted log string.  With <code class="docutils literal notranslate"><span class="pre">groupByThread</span></code>, one
+section per thread sorted by its latest entry; otherwise all
+entries are returned as-is (thread tags are not stripped)
+under the pseudo-thread <code class="docutils literal notranslate"><span class="pre">'(main)'</span></code>, or <code class="docutils literal notranslate"><span class="pre">'&lt;empty</span> <span class="pre">log&gt;'</span></code>
+if there are no entries (an empty string in the grouped
+case).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.getCols">
+<span class="sig-name descname"><span class="pre">getCols</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.getCols" title="Link to this definition">¶</a></dt>
+<dd><p>Return the csv export column names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of column names; the base implementation returns an
+empty list (hook for subclasses).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.printLog">
+<span class="sig-name descname"><span class="pre">printLog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.printLog" title="Link to this definition">¶</a></dt>
+<dd><p>Print the log.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>**kwargs</strong> – Forwarded to <code class="docutils literal notranslate"><span class="pre">getLog</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">targetPath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceSync</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceOverwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.save" title="Link to this definition">¶</a></dt>
+<dd><p>Save the datafile (asynchronously by default).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>targetPath</strong> – If given, save synchronously to this path; the
+format is chosen by the target’s suffix (<code class="docutils literal notranslate"><span class="pre">.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">.csv</span></code>
+or <code class="docutils literal notranslate"><span class="pre">.hdf5</span></code>) and parent directories are created.  Note
+that <code class="docutils literal notranslate"><span class="pre">*args</span></code> is dropped in this branch.</p></li>
+<li><p><strong>*args</strong> – Forwarded to <code class="docutils literal notranslate"><span class="pre">_save</span></code> (async/sync branches only).</p></li>
+<li><p><strong>forceSync</strong> – If True, save synchronously instead of in a
+background thread.</p></li>
+<li><p><strong>forceOverwrite</strong> – If True, allow overwriting existing files
+(and save synchronously, since background threads never
+overwrite).</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to <code class="docutils literal notranslate"><span class="pre">_save</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">targetPath</span></code> has no recognizable format
+    suffix (message typo <code class="docutils literal notranslate"><span class="pre">'dont</span> <span class="pre">know'</span></code> kept as-is).</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><strong>FileNotFoundError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">targetPath</span></code> is a bare file name
+    without a directory part (<code class="docutils literal notranslate"><span class="pre">os.makedirs('')</span></code> fails).</p></li>
+</ul>
+</dd>
+</dl>
+<p>Note: asynchronous saves are pooled; when the pool is full, the call
+waits until a slot frees up.  On <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyboardInterrupt" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyboardInterrupt</span></code></a> a
+synchronous save is performed before re-raising; on any other
+exception during thread setup a synchronous save is used as
+fallback.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lazy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.load" title="Link to this definition">¶</a></dt>
+<dd><p>Load and set full attribute dict from disk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lazy</strong> – If True (default), lazy attributes (<code class="docutils literal notranslate"><span class="pre">_lazyAttrs</span></code>) are
+not loaded and stay resolved on access.</p></li>
+<li><p><strong>overload</strong> – If True (default), existing attributes are
+overwritten by the loaded values; if False, only missing
+attributes are set.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+<p>NOTE: <code class="docutils literal notranslate"><span class="pre">readonly</span></code> is set unconditionally – a forceOverwrite
+save (which reloads the full datafile first) therefore turns a
+previously writable measurement datafile read-only as well
+(semantics inferred from usage; not fully confirmed whether
+intentional).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">largs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot the data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>*largs</strong> – Ignored (hook signature).</p></li>
+<li><p><strong>**kwargs</strong> – Ignored (hook signature).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>No value; this method always raises <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RuntimeError</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – Always – subclasses must implement this hook.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.keys">
+<span class="sig-name descname"><span class="pre">keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.keys" title="Link to this definition">¶</a></dt>
+<dd><p>Return the parameter snapshot’s keys.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of parameter names recorded in <code class="docutils literal notranslate"><span class="pre">paramSnapshot</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">names</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.get" title="Link to this definition">¶</a></dt>
+<dd><p>Return the recorded values of parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*names</strong> – Parameter names.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <code class="docutils literal notranslate"><span class="pre">'value'</span></code> entry of a single named parameter, or a list
+of values for multiple names.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><strong>KeyError</strong></a> – If a name is not in the parameter snapshot.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.label">
+<span class="sig-name descname"><span class="pre">label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">names</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.label" title="Link to this definition">¶</a></dt>
+<dd><p>Return the recorded labels of parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*names</strong> – Parameter names.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <code class="docutils literal notranslate"><span class="pre">'label'</span></code> entry of a single named parameter, or a list
+of labels for multiple names.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><strong>KeyError</strong></a> – If a name is not in the parameter snapshot.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.db.datafiles.common.AbstractDatafile.setpoint">
+<span class="sig-name descname"><span class="pre">setpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">names</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.db.datafiles.common.AbstractDatafile.setpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Return the recorded setpoints of parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*names</strong> – Parameter names.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <code class="docutils literal notranslate"><span class="pre">'setpoint'</span></code> entry of a single named parameter, or a
+list of setpoints for multiple names.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><strong>KeyError</strong></a> – If a name is not in the parameter snapshot.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="pbrlib.db.datafiles.noise.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">pbrlib.db.datafiles.noise</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="pbrlib.db.datafiles.comment.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">pbrlib.db.datafiles.comment</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Philipp Bredol
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">pbrlib.db.datafiles.common</a><ul>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.awaitAllSaveThreadsDone"><code class="docutils literal notranslate"><span class="pre">awaitAllSaveThreadsDone()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.getDatafileCacheMemorySize"><code class="docutils literal notranslate"><span class="pre">getDatafileCacheMemorySize()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.getLazyLoadingQueueStatus"><code class="docutils literal notranslate"><span class="pre">getLazyLoadingQueueStatus()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.setDatafileCacheMaxMemory"><code class="docutils literal notranslate"><span class="pre">setDatafileCacheMaxMemory()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.getDataFilename"><code class="docutils literal notranslate"><span class="pre">getDataFilename()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.dataFiles"><code class="docutils literal notranslate"><span class="pre">dataFiles()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.createParamSnapshot"><code class="docutils literal notranslate"><span class="pre">createParamSnapshot()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.__init__"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.log"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.log()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.getLog"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.getLog()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.getCols"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.getCols()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.printLog"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.printLog()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.save"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.save()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.load"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.load()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.plot"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.plot()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.keys"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.keys()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.get"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.get()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.label"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.label()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.db.datafiles.common.AbstractDatafile.setpoint"><code class="docutils literal notranslate"><span class="pre">AbstractDatafile.setpoint()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=39578acf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

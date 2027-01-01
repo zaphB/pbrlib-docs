@@ -1,0 +1,18 @@
+# Sphinx metadata and backups (not part of the public artifact).
+.buildinfo
+.buildinfo.bak
+objects.inv
+
+# Documentation source, source views, and downloads must never be published.
+_sources/
+_modules/
+_downloads/
+
+# Python and RST source files must never be part of the docs artifact.
+*.py
+*.pyw
+*.py.html
+*.py.txt
+*.rst
+*.rst.html
+*.rst.txt

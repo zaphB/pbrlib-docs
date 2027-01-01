@@ -1,0 +1,1055 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="pbrlib.experiments.focus_helper" href="pbrlib.experiments.focus_helper.html"><link rel="prev" title="pbrlib.experiments.adr_helper" href="pbrlib.experiments.adr_helper.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>pbrlib.experiments.camera_positioning_helper - pbrlib documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">pbrlib documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">pbrlib documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><input aria-label="Toggle navigation of User guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/db.html">Data files and spectra with pbrlib.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/devices.html">Devices and instrument connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/experiments.html">Measurement runs and resonance tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/filt.html">Filtering, peak detection, and resonance fits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/io.html">Input and output with pbrlib.io</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/materials.html">Material properties with pbrlib.materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/para.html">Processes, threads, and locks with pbrlib.para</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/quick-tour.html">Quick tour of pbrlib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/solve.html">Solving Euler–Bernoulli beams and damping models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/tune.html">Tuning studies and colormap plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/utils.html">Utilities: grids, iteration, conditions, and parsing</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="pbrlib.html">pbrlib</a><input aria-label="Toggle navigation of pbrlib" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.cfg.html">pbrlib.cfg</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.db.html">pbrlib.db</a><input aria-label="Toggle navigation of pbrlib.db" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.analyzed.html">pbrlib.db.analyzed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.analyzer.html">pbrlib.db.analyzer</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.db.datafiles.html">pbrlib.db.datafiles</a><input aria-label="Toggle navigation of pbrlib.db.datafiles" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.autofocus.html">pbrlib.db.datafiles.autofocus</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.background.html">pbrlib.db.datafiles.background</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.comment.html">pbrlib.db.datafiles.comment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.common.html">pbrlib.db.datafiles.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.noise.html">pbrlib.db.datafiles.noise</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.spectra.html">pbrlib.db.datafiles.spectra</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.sweep.html">pbrlib.db.datafiles.sweep</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.tracked_resonances.html">pbrlib.db.datafiles.tracked_resonances</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.diary.html">pbrlib.db.diary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.journal.html">pbrlib.db.journal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.matlab_file.html">pbrlib.db.matlab_file</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.devices.html">pbrlib.devices</a><input aria-label="Toggle navigation of pbrlib.devices" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.alicat_mfc.html">pbrlib.devices.alicat_mfc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.arduino.html">pbrlib.devices.arduino</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.attenuator.html">pbrlib.devices.attenuator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.atto.html">pbrlib.devices.atto</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.atto_ether.html">pbrlib.devices.atto_ether</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.attoman.html">pbrlib.devices.attoman</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.cobolt_laser.html">pbrlib.devices.cobolt_laser</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.devices.external_drivers.html">pbrlib.devices.external_drivers</a><input aria-label="Toggle navigation of pbrlib.devices.external_drivers" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.devices.external_drivers.TLPM.html">pbrlib.devices.external_drivers.TLPM</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.gamma_vacuum_pump.html">pbrlib.devices.gamma_vacuum_pump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.generic_positioner.html">pbrlib.devices.generic_positioner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.generic_vna.html">pbrlib.devices.generic_vna</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.keithly2182a.html">pbrlib.devices.keithly2182a</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.keithly6430.html">pbrlib.devices.keithly6430</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.korad.html">pbrlib.devices.korad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.laserpowercontrol_class.html">pbrlib.devices.laserpowercontrol_class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.peaktech2040.html">pbrlib.devices.peaktech2040</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.pfeiffer_pump.html">pbrlib.devices.pfeiffer_pump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.powermeter_visa_wrapper.html">pbrlib.devices.powermeter_visa_wrapper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.ppms.html">pbrlib.devices.ppms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.redpitaya.html">pbrlib.devices.redpitaya</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.sa.html">pbrlib.devices.sa</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_camera.html">pbrlib.devices.thorlabs_camera</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_positioner.html">pbrlib.devices.thorlabs_positioner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_powermeter.html">pbrlib.devices.thorlabs_powermeter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.visautils.html">pbrlib.devices.visautils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.vna.html">pbrlib.devices.vna</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.zinst.html">pbrlib.devices.zinst</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.zvna.html">pbrlib.devices.zvna</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="pbrlib.experiments.html">pbrlib.experiments</a><input aria-label="Toggle navigation of pbrlib.experiments" checked="" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.adr_helper.html">pbrlib.experiments.adr_helper</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pbrlib.experiments.camera_positioning_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.focus_helper.html">pbrlib.experiments.focus_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.generic_experiment.html">pbrlib.experiments.generic_experiment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.lab_pc_services.html">pbrlib.experiments.lab_pc_services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.monitor_helper.html">pbrlib.experiments.monitor_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.piezo_helper.html">pbrlib.experiments.piezo_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.pl_measurement_run.html">pbrlib.experiments.pl_measurement_run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.position_scan_helper.html">pbrlib.experiments.position_scan_helper</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.html">pbrlib.experiments.resonance_tracker</a><input aria-label="Toggle navigation of pbrlib.experiments.resonance_tracker" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.common.html">pbrlib.experiments.resonance_tracker.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.storing_resonance_tracker.html">pbrlib.experiments.resonance_tracker.storing_resonance_tracker</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_helper.html">pbrlib.experiments.spectra_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_measurement_run.html">pbrlib.experiments.spectra_measurement_run</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.html">pbrlib.filt</a><input aria-label="Toggle navigation of pbrlib.filt" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.euler_bernoulli_detector.html">pbrlib.filt.euler_bernoulli_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.filtering.html">pbrlib.filt.filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fit_collection.html">pbrlib.filt.fit_collection</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.fits.html">pbrlib.filt.fits</a><input aria-label="Toggle navigation of pbrlib.filt.fits" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.common.html">pbrlib.filt.fits.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_fit.html">pbrlib.filt.fits.duffing_spectrum_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_power_sweep_fit.html">pbrlib.filt.fits.duffing_spectrum_power_sweep_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.ebb_dilu_fit.html">pbrlib.filt.fits.ebb_dilu_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.fano_fit.html">pbrlib.filt.fits.fano_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.linear_resonance_peak_fit.html">pbrlib.filt.fits.linear_resonance_peak_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.ringdown_fit.html">pbrlib.filt.fits.ringdown_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.uncertain.html">pbrlib.filt.fits.uncertain</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fourier.html">pbrlib.filt.fourier</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.intervals.html">pbrlib.filt.intervals</a><input aria-label="Toggle navigation of pbrlib.filt.intervals" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.common.html">pbrlib.filt.intervals.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.detect_flyax.html">pbrlib.filt.intervals.detect_flyax</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.detect_rolling_median.html">pbrlib.filt.intervals.detect_rolling_median</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.mode_number_detector.html">pbrlib.filt.mode_number_detector</a><input aria-label="Toggle navigation of pbrlib.filt.mode_number_detector" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.branch_detector.html">pbrlib.filt.mode_number_detector.branch_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.ebb_detector.html">pbrlib.filt.mode_number_detector.ebb_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.guessed_detector.html">pbrlib.filt.mode_number_detector.guessed_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.hopping_detector.html">pbrlib.filt.mode_number_detector.hopping_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.mode_collection.html">pbrlib.filt.mode_number_detector.mode_collection</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.spectra.html">pbrlib.filt.spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.full.html">pbrlib.full</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.gen.html">pbrlib.gen</a><input aria-label="Toggle navigation of pbrlib.gen" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.duffing_resonance.html">pbrlib.gen.duffing_resonance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.linear_resonance.html">pbrlib.gen.linear_resonance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.patterns.html">pbrlib.gen.patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.io.html">pbrlib.io</a><input aria-label="Toggle navigation of pbrlib.io" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.calen_contact.html">pbrlib.io.calen_contact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.file.html">pbrlib.io.file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.hdf5_storage.html">pbrlib.io.hdf5_storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.parsing.html">pbrlib.io.parsing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.plotting.html">pbrlib.io.plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.pretty.html">pbrlib.io.pretty</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.tele.html">pbrlib.io.tele</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.warp.html">pbrlib.io.warp</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.materials.html">pbrlib.materials</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.panels.html">pbrlib.panels</a><input aria-label="Toggle navigation of pbrlib.panels" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.flask_server.html">pbrlib.panels.flask_server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.microscope.html">pbrlib.panels.microscope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.monitor.html">pbrlib.panels.monitor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.video_server.html">pbrlib.panels.video_server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.websockets_server.html">pbrlib.panels.websockets_server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.para.html">pbrlib.para</a><input aria-label="Toggle navigation of pbrlib.para" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.locks.html">pbrlib.para.locks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.processes.html">pbrlib.para.processes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.threads.html">pbrlib.para.threads</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.solve.html">pbrlib.solve</a><input aria-label="Toggle navigation of pbrlib.solve" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.ebb_solver.html">pbrlib.solve.ebb_solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.generic_solver.html">pbrlib.solve.generic_solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.mechanics_losses.html">pbrlib.solve.mechanics_losses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.wilson_rae_dilution.html">pbrlib.solve.wilson_rae_dilution</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.tune.html">pbrlib.tune</a><input aria-label="Toggle navigation of pbrlib.tune" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.tune.tuning_plot.html">pbrlib.tune.tuning_plot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.tune.tuning_study.html">pbrlib.tune.tuning_study</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.utils.html">pbrlib.utils</a><input aria-label="Toggle navigation of pbrlib.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.io.html">pbrlib.utils.io</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.iterators.html">pbrlib.utils.iterators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.local_file_cache.html">pbrlib.utils.local_file_cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.notebook_hacks.html">pbrlib.utils.notebook_hacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.parsing.html">pbrlib.utils.parsing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.plotting.html">pbrlib.utils.plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.scripting.html">pbrlib.utils.scripting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.share.html">pbrlib.utils.share</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.structures.html">pbrlib.utils.structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.timing.html">pbrlib.utils.timing</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.vision.html">pbrlib.vision</a><input aria-label="Toggle navigation of pbrlib.vision" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.vision.image.html">pbrlib.vision.image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.vision.image_stack.html">pbrlib.vision.image_stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.cfg.html">pbrlib.cfg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.materials.html">pbrlib.materials</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.db.html">pbrlib.db</a><input aria-label="Toggle navigation of pbrlib.db" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.analyzed.html">pbrlib.db.analyzed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.analyzer.html">pbrlib.db.analyzer</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.db.datafiles.html">pbrlib.db.datafiles</a><input aria-label="Toggle navigation of pbrlib.db.datafiles" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.autofocus.html">pbrlib.db.datafiles.autofocus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.background.html">pbrlib.db.datafiles.background</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.comment.html">pbrlib.db.datafiles.comment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.common.html">pbrlib.db.datafiles.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.noise.html">pbrlib.db.datafiles.noise</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.spectra.html">pbrlib.db.datafiles.spectra</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.sweep.html">pbrlib.db.datafiles.sweep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.tracked_resonances.html">pbrlib.db.datafiles.tracked_resonances</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.diary.html">pbrlib.db.diary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.journal.html">pbrlib.db.journal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.matlab_file.html">pbrlib.db.matlab_file</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.devices.html">pbrlib.devices</a><input aria-label="Toggle navigation of pbrlib.devices" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.alicat_mfc.html">pbrlib.devices.alicat_mfc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.arduino.html">pbrlib.devices.arduino</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.attenuator.html">pbrlib.devices.attenuator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.atto.html">pbrlib.devices.atto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.atto_ether.html">pbrlib.devices.atto_ether</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.attoman.html">pbrlib.devices.attoman</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.cobolt_laser.html">pbrlib.devices.cobolt_laser</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.devices.external_drivers.html">pbrlib.devices.external_drivers</a><input aria-label="Toggle navigation of pbrlib.devices.external_drivers" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.external_drivers.TLPM.html">pbrlib.devices.external_drivers.TLPM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.gamma_vacuum_pump.html">pbrlib.devices.gamma_vacuum_pump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.generic_positioner.html">pbrlib.devices.generic_positioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.generic_vna.html">pbrlib.devices.generic_vna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.keithly2182a.html">pbrlib.devices.keithly2182a</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.keithly6430.html">pbrlib.devices.keithly6430</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.korad.html">pbrlib.devices.korad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.laserpowercontrol_class.html">pbrlib.devices.laserpowercontrol_class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.peaktech2040.html">pbrlib.devices.peaktech2040</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.pfeiffer_pump.html">pbrlib.devices.pfeiffer_pump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.powermeter_visa_wrapper.html">pbrlib.devices.powermeter_visa_wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.ppms.html">pbrlib.devices.ppms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.redpitaya.html">pbrlib.devices.redpitaya</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.sa.html">pbrlib.devices.sa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_camera.html">pbrlib.devices.thorlabs_camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_positioner.html">pbrlib.devices.thorlabs_positioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_powermeter.html">pbrlib.devices.thorlabs_powermeter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.visautils.html">pbrlib.devices.visautils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.vna.html">pbrlib.devices.vna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.zinst.html">pbrlib.devices.zinst</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.zvna.html">pbrlib.devices.zvna</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="pbrlib.experiments.html">pbrlib.experiments</a><input aria-label="Toggle navigation of pbrlib.experiments" checked="" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.adr_helper.html">pbrlib.experiments.adr_helper</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">pbrlib.experiments.camera_positioning_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.focus_helper.html">pbrlib.experiments.focus_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.generic_experiment.html">pbrlib.experiments.generic_experiment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.lab_pc_services.html">pbrlib.experiments.lab_pc_services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.monitor_helper.html">pbrlib.experiments.monitor_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.piezo_helper.html">pbrlib.experiments.piezo_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.pl_measurement_run.html">pbrlib.experiments.pl_measurement_run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.position_scan_helper.html">pbrlib.experiments.position_scan_helper</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.html">pbrlib.experiments.resonance_tracker</a><input aria-label="Toggle navigation of pbrlib.experiments.resonance_tracker" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.common.html">pbrlib.experiments.resonance_tracker.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.storing_resonance_tracker.html">pbrlib.experiments.resonance_tracker.storing_resonance_tracker</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_helper.html">pbrlib.experiments.spectra_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_measurement_run.html">pbrlib.experiments.spectra_measurement_run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.common.html">pbrlib.experiments.spectra_helper.common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.interval_logic.html">pbrlib.experiments.spectra_helper.interval_logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.power_logic.html">pbrlib.experiments.spectra_helper.power_logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.spectra_helper.html">pbrlib.experiments.spectra_helper.spectra_helper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.common.html">pbrlib.experiments.spectra_helper_v2.common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.recorder_worker.html">pbrlib.experiments.spectra_helper_v2.recorder_worker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2.spectra_helper_v2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.full.html">pbrlib.full</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.filt.html">pbrlib.filt</a><input aria-label="Toggle navigation of pbrlib.filt" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.euler_bernoulli_detector.html">pbrlib.filt.euler_bernoulli_detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.filtering.html">pbrlib.filt.filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.fit_collection.html">pbrlib.filt.fit_collection</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.fits.html">pbrlib.filt.fits</a><input aria-label="Toggle navigation of pbrlib.filt.fits" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.common.html">pbrlib.filt.fits.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_fit.html">pbrlib.filt.fits.duffing_spectrum_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_power_sweep_fit.html">pbrlib.filt.fits.duffing_spectrum_power_sweep_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.ebb_dilu_fit.html">pbrlib.filt.fits.ebb_dilu_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.fano_fit.html">pbrlib.filt.fits.fano_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.linear_resonance_peak_fit.html">pbrlib.filt.fits.linear_resonance_peak_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.ringdown_fit.html">pbrlib.filt.fits.ringdown_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.uncertain.html">pbrlib.filt.fits.uncertain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.fourier.html">pbrlib.filt.fourier</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.intervals.html">pbrlib.filt.intervals</a><input aria-label="Toggle navigation of pbrlib.filt.intervals" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.common.html">pbrlib.filt.intervals.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.detect_flyax.html">pbrlib.filt.intervals.detect_flyax</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.detect_rolling_median.html">pbrlib.filt.intervals.detect_rolling_median</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.mode_number_detector.html">pbrlib.filt.mode_number_detector</a><input aria-label="Toggle navigation of pbrlib.filt.mode_number_detector" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.branch_detector.html">pbrlib.filt.mode_number_detector.branch_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.ebb_detector.html">pbrlib.filt.mode_number_detector.ebb_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.guessed_detector.html">pbrlib.filt.mode_number_detector.guessed_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.hopping_detector.html">pbrlib.filt.mode_number_detector.hopping_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.mode_collection.html">pbrlib.filt.mode_number_detector.mode_collection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.spectra.html">pbrlib.filt.spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.gen.html">pbrlib.gen</a><input aria-label="Toggle navigation of pbrlib.gen" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.duffing_resonance.html">pbrlib.gen.duffing_resonance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.linear_resonance.html">pbrlib.gen.linear_resonance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.patterns.html">pbrlib.gen.patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.io.html">pbrlib.io</a><input aria-label="Toggle navigation of pbrlib.io" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.calen_contact.html">pbrlib.io.calen_contact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.file.html">pbrlib.io.file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.hdf5_storage.html">pbrlib.io.hdf5_storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.parsing.html">pbrlib.io.parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.plotting.html">pbrlib.io.plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.pretty.html">pbrlib.io.pretty</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.tele.html">pbrlib.io.tele</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.warp.html">pbrlib.io.warp</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.panels.html">pbrlib.panels</a><input aria-label="Toggle navigation of pbrlib.panels" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.flask_server.html">pbrlib.panels.flask_server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.microscope.html">pbrlib.panels.microscope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.monitor.html">pbrlib.panels.monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.video_server.html">pbrlib.panels.video_server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.websockets_server.html">pbrlib.panels.websockets_server</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.para.html">pbrlib.para</a><input aria-label="Toggle navigation of pbrlib.para" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.locks.html">pbrlib.para.locks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.processes.html">pbrlib.para.processes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.threads.html">pbrlib.para.threads</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.solve.html">pbrlib.solve</a><input aria-label="Toggle navigation of pbrlib.solve" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.ebb_solver.html">pbrlib.solve.ebb_solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.generic_solver.html">pbrlib.solve.generic_solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.mechanics_losses.html">pbrlib.solve.mechanics_losses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.wilson_rae_dilution.html">pbrlib.solve.wilson_rae_dilution</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.tune.html">pbrlib.tune</a><input aria-label="Toggle navigation of pbrlib.tune" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.tune.tuning_plot.html">pbrlib.tune.tuning_plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.tune.tuning_study.html">pbrlib.tune.tuning_study</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.utils.html">pbrlib.utils</a><input aria-label="Toggle navigation of pbrlib.utils" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.io.html">pbrlib.utils.io</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.iterators.html">pbrlib.utils.iterators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.local_file_cache.html">pbrlib.utils.local_file_cache</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.notebook_hacks.html">pbrlib.utils.notebook_hacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.parsing.html">pbrlib.utils.parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.plotting.html">pbrlib.utils.plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.scripting.html">pbrlib.utils.scripting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.share.html">pbrlib.utils.share</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.structures.html">pbrlib.utils.structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.timing.html">pbrlib.utils.timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.vision.html">pbrlib.vision</a><input aria-label="Toggle navigation of pbrlib.vision" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.vision.image.html">pbrlib.vision.image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.vision.image_stack.html">pbrlib.vision.image_stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-pbrlib.experiments.camera_positioning_helper">
+<span id="pbrlib-experiments-camera-positioning-helper"></span><h1>pbrlib.experiments.camera_positioning_helper<a class="headerlink" href="#module-pbrlib.experiments.camera_positioning_helper" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Toplevel modules in <code class="docutils literal notranslate"><span class="pre">pbrlib</span></code> typically re-export all names from their
+respective submodules using star-imports (e.g., <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.submodule</span> <span class="pre">import</span> <span class="pre">*</span></code>).</p>
+<p>This provides two primary ways to access the library:</p>
+<ul class="simple">
+<li><p><strong>Module-based import</strong>: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pbrlib</span> <span class="pre">import</span> <span class="pre">io</span></code>. This keeps the namespace
+clean and avoids naming collisions. The disadvantage is that each required
+submodule must be imported separately.</p></li>
+<li><p><strong>Full-namespace import</strong>: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pbrlib.full</span> <span class="pre">import</span> <span class="pre">*</span></code>. This provides
+maximum convenience: commonly used tools, including NumPy and Matplotlib,
+are available globally, making it ideal for interactive notebooks. The
+disadvantage is that it pollutes the global namespace and can cause naming
+collisions in larger scripts.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">pbrlib.full</span></code> module acts as a convenience aggregator that imports
+all major submodules and common third-party dependencies into a single
+namespace.</p>
+</div>
+<p>pbrlib.experiments.camera_positioning_helper module.</p>
+<p>API documentation: <a class="reference external" href="https://zaphb.github.io/pbrlib-docs/generated/pbrlib.experiments.camera_positioning_helper.html">https://zaphb.github.io/pbrlib-docs/generated/pbrlib.experiments.camera_positioning_helper.html</a></p>
+<p class="rubric">Classes</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CameraPositioningHelper</span></code></a>(measurementRun)</p></td>
+<td><p>Image-guided stage positioning for microscope measurements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.experiments.camera_positioning_helper.</span></span><span class="sig-name descname"><span class="pre">CameraPositioningHelper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">measurementRun</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Image-guided stage positioning for microscope measurements.</p>
+<p>Builds a panorama image stack while moving the stage, matches
+fresh camera images against it to track and correct the true
+stage position, and drives the stage to targets (single
+positions, grids, spirals) with continuous recalibration of the
+stage-to-pixel mapping and the axis step sizes.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">measurementRun</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the CameraPositioningHelper instance.</p>
+<p>Besides the private attributes, the constructor sets up the image
+stitching parameters (<code class="docutils literal notranslate"><span class="pre">maxBlindStep</span></code>, <code class="docutils literal notranslate"><span class="pre">binSize</span></code>, <code class="docutils literal notranslate"><span class="pre">minShift</span></code>,
+<code class="docutils literal notranslate"><span class="pre">minKeypoints</span></code>, <code class="docutils literal notranslate"><span class="pre">method</span></code>, <code class="docutils literal notranslate"><span class="pre">guessTolerance</span></code>, …) used for
+camera stage positioning and image stacking.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>measurementRun</strong> – The measurement run this helper belongs to
+(stored as <code class="docutils literal notranslate"><span class="pre">self.m</span></code>).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.autofocus">
+<span class="sig-name descname"><span class="pre">autofocus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.autofocus" title="Link to this definition">¶</a></dt>
+<dd><p>Bring the camera into focus by maximizing image contrast.</p>
+<p>Scans <code class="docutils literal notranslate"><span class="pre">2*zc</span></code> equidistant z positions within <code class="docutils literal notranslate"><span class="pre">±zr</span></code> of the
+current z for each of the last <code class="docutils literal notranslate"><span class="pre">N</span></code> <code class="docutils literal notranslate"><span class="pre">(zr,</span> <span class="pre">zc)</span></code> pairs
+<code class="docutils literal notranslate"><span class="pre">[(1000,</span> <span class="pre">30),</span> <span class="pre">(300,</span> <span class="pre">20),</span> <span class="pre">(100,</span> <span class="pre">10),</span> <span class="pre">(30,</span> <span class="pre">7),</span> <span class="pre">(10,</span> <span class="pre">5),</span> <span class="pre">(3,</span> <span class="pre">3)]</span></code>
+(so <code class="docutils literal notranslate"><span class="pre">N=2</span></code> refines within ±10 and ±3 only; larger <code class="docutils literal notranslate"><span class="pre">N</span></code> starts
+from coarser ranges), records a fresh image at each z and keeps
+the z whose focus metric (summed Canny edge responses, see
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">pbrlib.vision.Image.focusMetric()</span></code>) is best according to
+<code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.vision.bestFocusIndex()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>N</strong> – Number of coarse-to-fine refinement rounds to run, taken
+from the end of the built-in round list (default 2).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.freshImg">
+<span class="sig-name descname"><span class="pre">freshImg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.freshImg" title="Link to this definition">¶</a></dt>
+<dd><p>Grab a fresh camera image tagged with the current stage position.</p>
+<p>Waits 0.5 s (for camera/stage to settle), fetches a fresh frame
+from the microscope GUI’s video worker, wraps it in a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">pbrlib.vision.Image</span></code> and stamps its <code class="docutils literal notranslate"><span class="pre">stagePos</span></code>
+attribute with <code class="docutils literal notranslate"><span class="pre">[m.x,</span> <span class="pre">m.y]</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The freshly captured image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.calcKeypoints">
+<span class="sig-name descname"><span class="pre">calcKeypoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">img</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.calcKeypoints" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate (and cache) keypoints and descriptors of an image.</p>
+<p>Uses the helper’s configured detection parameters (<code class="docutils literal notranslate"><span class="pre">method</span></code>,
+<code class="docutils literal notranslate"><span class="pre">laplaceWeights</span></code>, <code class="docutils literal notranslate"><span class="pre">gaussianBlurs</span></code>, <code class="docutils literal notranslate"><span class="pre">scales</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>img</strong> – Image to analyze; a fresh camera image is captured when
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>show</strong> – Whether to display intermediate detection results.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">None</span></code> – the keypoints and descriptors are cached on the
+image object (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">pbrlib.vision.Image.calcKeypoints()</span></code>).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.calcImgShift">
+<span class="sig-name descname"><span class="pre">calcImgShift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">imgA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">imgB</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.calcImgShift" title="Link to this definition">¶</a></dt>
+<dd><p>Estimate the pixel shift between two images.</p>
+<p>Delegates to <code class="xref py py-meth docutils literal notranslate"><span class="pre">pbrlib.vision.Image.calcImgShift()</span></code> with the
+helper’s configured matching/refinement parameters (<code class="docutils literal notranslate"><span class="pre">method</span></code>,
+<code class="docutils literal notranslate"><span class="pre">binSize</span></code>, <code class="docutils literal notranslate"><span class="pre">minShift</span></code>, <code class="docutils literal notranslate"><span class="pre">laplaceWeights</span></code>, <code class="docutils literal notranslate"><span class="pre">gaussianBlurs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">scales</span></code>, <code class="docutils literal notranslate"><span class="pre">refineRadius</span></code>, <code class="docutils literal notranslate"><span class="pre">refinePolyFitSize</span></code>,
+<code class="docutils literal notranslate"><span class="pre">refinePolyOrder</span></code>, <code class="docutils literal notranslate"><span class="pre">refineBlurSubtractDivisor</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>imgA</strong> – Reference image.</p></li>
+<li><p><strong>imgB</strong> – Image to match against <code class="docutils literal notranslate"><span class="pre">imgA</span></code>.</p></li>
+<li><p><strong>show</strong> – Whether to display matching diagnostics.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <code class="docutils literal notranslate"><span class="pre">(shift,</span> <span class="pre">keypoints,</span> <span class="pre">rmsDiff)</span></code> tuple from
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">pbrlib.vision.Image.calcImgShift()</span></code>: the estimated pixel
+shift (<code class="docutils literal notranslate"><span class="pre">imgA</span></code> keypoint positions minus <code class="docutils literal notranslate"><span class="pre">imgB</span></code> keypoint
+positions), the matched keypoint position pairs, and the RMS
+per-pixel difference at the refined alignment (<code class="docutils literal notranslate"><span class="pre">nan</span></code> if the
+refinement was skipped or its advice was near the search
+range edge).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.resetPixelStepMap">
+<span class="sig-name descname"><span class="pre">resetPixelStepMap</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.resetPixelStepMap" title="Link to this definition">¶</a></dt>
+<dd><p>Forget the cached stage-to-pixel coordinate mapping.</p>
+<p>Clears <code class="docutils literal notranslate"><span class="pre">_originXY</span></code>, <code class="docutils literal notranslate"><span class="pre">_XYtoPXY</span></code> and <code class="docutils literal notranslate"><span class="pre">_PXYtoXY</span></code> so that the
+next <a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto"><code class="xref py py-meth docutils literal notranslate"><span class="pre">goto()</span></code></a> recalibrates the mapping via
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">_ensureStepToPixelMapping()</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.resetImageStack">
+<span class="sig-name descname"><span class="pre">resetImageStack</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.resetImageStack" title="Link to this definition">¶</a></dt>
+<dd><p>Discard the current panorama image stack.</p>
+<p>The next <a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.addToStack" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.addToStack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addToStack()</span></code></a> call creates a fresh stack; all
+previously matched images and their positions are lost.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.addToStack">
+<span class="sig-name descname"><span class="pre">addToStack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">img</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.addToStack" title="Link to this definition">¶</a></dt>
+<dd><p>Match an image against the panorama stack and add it.</p>
+<p>Creates the stack on first use, captures a fresh image when
+<code class="docutils literal notranslate"><span class="pre">img</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, guesses the image position from the
+current stage coordinates via the stage-to-pixel mapping and
+delegates the matching/refinement to
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">pbrlib.vision.ImageStack.put()</span></code> with the helper’s
+configured parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>img</strong> – Image to add; a fresh camera image is captured when
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of keypoints used to determine the image position
+if positioning succeeded (the image is added to the stack
+unless a stack image is closer than <code class="docutils literal notranslate"><span class="pre">minStackImageDist</span></code>, in
+which case it is discarded), or <code class="docutils literal notranslate"><span class="pre">False</span></code> if the position
+could not be determined.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.measurePosition">
+<span class="sig-name descname"><span class="pre">measurePosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">img</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.measurePosition" title="Link to this definition">¶</a></dt>
+<dd><p>Measure the panorama-stack position of an image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>img</strong> – Image to measure; a fresh camera image is captured when
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <code class="docutils literal notranslate"><span class="pre">[px,</span> <span class="pre">py]</span></code> pixel position of the latest stack image
+(i.e. of the measured image, if it was added), or <code class="docutils literal notranslate"><span class="pre">[nan,</span> <span class="pre">nan]</span></code>
+if the image could not be matched.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreRectGrid">
+<span class="sig-name descname"><span class="pre">exploreRectGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sizeX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sizeY</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'center'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreRectGrid" title="Link to this definition">¶</a></dt>
+<dd><p>Visit all points of a rectangular grid covering a sample area.</p>
+<p>Generates a rect grid with <code class="docutils literal notranslate"><span class="pre">Nx</span> <span class="pre">=</span> <span class="pre">sizeX/maxBlindStep</span></code> by
+<code class="docutils literal notranslate"><span class="pre">Ny</span> <span class="pre">=</span> <span class="pre">sizeY/maxBlindStep</span></code> points (spacing <code class="docutils literal notranslate"><span class="pre">maxBlindStep</span></code>,
+anchored at the current stage position via <code class="docutils literal notranslate"><span class="pre">anchor</span></code>) and walks
+all points with <a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto"><code class="xref py py-meth docutils literal notranslate"><span class="pre">goto()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sizeX</strong> – Total grid extent in x direction (stage units).</p></li>
+<li><p><strong>sizeY</strong> – Total grid extent in y direction (stage units).</p></li>
+<li><p><strong>anchor</strong> – Grid anchor point; see <code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.gen.rectGrid()</span></code>.</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to <code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.gen.rectGrid()</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreHexGrid">
+<span class="sig-name descname"><span class="pre">exploreHexGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sizeX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sizeY</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreHexGrid" title="Link to this definition">¶</a></dt>
+<dd><p>Visit all points of a hexagonal grid covering a sample area.</p>
+<p>Generates a hex grid with <code class="docutils literal notranslate"><span class="pre">Nx</span> <span class="pre">=</span> <span class="pre">sizeX/maxBlindStep</span></code> by
+<code class="docutils literal notranslate"><span class="pre">Ny</span> <span class="pre">=</span> <span class="pre">sizeY/maxBlindStep</span></code> points (spacing <code class="docutils literal notranslate"><span class="pre">maxBlindStep</span></code>,
+anchored at the current stage position) and walks all points
+with <a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto"><code class="xref py py-meth docutils literal notranslate"><span class="pre">goto()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sizeX</strong> – Total grid extent in x direction (stage units).</p></li>
+<li><p><strong>sizeY</strong> – Total grid extent in y direction (stage units).</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to <code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.gen.hexGrid()</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreSpiralGrid">
+<span class="sig-name descname"><span class="pre">exploreSpiralGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreSpiralGrid" title="Link to this definition">¶</a></dt>
+<dd><p>Visit all points of a spiral grid within a given radius.</p>
+<p>Generates a spiral with <code class="docutils literal notranslate"><span class="pre">maxRadius=radius</span></code> and point spacing
+<code class="docutils literal notranslate"><span class="pre">maxBlindStep</span></code>, centered at the current stage position, skips
+its first point (the center, where the stage already is) and
+walks the remaining points with <a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto"><code class="xref py py-meth docutils literal notranslate"><span class="pre">goto()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>radius</strong> – Maximum spiral radius in stage units.</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to <code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.gen.spiralGrid()</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.move" title="Link to this definition">¶</a></dt>
+<dd><p>Move the stage by a relative offset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dx</strong> – Offset in x direction (stage units).</p></li>
+<li><p><strong>dy</strong> – Offset in y direction (stage units).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.refineCurrentPosition">
+<span class="sig-name descname"><span class="pre">refineCurrentPosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.refineCurrentPosition" title="Link to this definition">¶</a></dt>
+<dd><p>Re-approach the current position to refine its accuracy.</p>
+<p>Calls <a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto"><code class="xref py py-meth docutils literal notranslate"><span class="pre">goto()</span></code></a> with the current <code class="docutils literal notranslate"><span class="pre">[m.x,</span> <span class="pre">m.y]</span></code> as target
+<code class="docutils literal notranslate"><span class="pre">N</span></code> times; each pass re-centers the stage on the
+image-matched position, tightening the agreement between
+commanded and true stage position.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>N</strong> – Number of refinement passes.</p></li>
+<li><p><strong>atol</strong> – Target tolerance in stage units (forwarded to
+<a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto"><code class="xref py py-meth docutils literal notranslate"><span class="pre">goto()</span></code></a>).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto">
+<span class="sig-name descname"><span class="pre">goto</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto" title="Link to this definition">¶</a></dt>
+<dd><p>Navigate the stage to one or more target positions.</p>
+<p>Ensures the stage-to-pixel mapping exists, then walks to each
+target: <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> may be scalars, lists/arrays of equal
+length (visited in order), or – if <code class="docutils literal notranslate"><span class="pre">y</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> – <code class="docutils literal notranslate"><span class="pre">x</span></code>
+may be an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">2)</span></code> position array. Each leg is traveled in
+steps of at most <code class="docutils literal notranslate"><span class="pre">maxBlindStep</span></code> with a random angular jitter
+(scaled by the distance to the target), and a direction change
+is forced when more than 95% of the recent travel went into one
+direction, to keep the continuous step-size calibration stable.
+After every step a fresh image is matched against the panorama
+stack (<a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.addToStack" title="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.addToStack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addToStack()</span></code></a>); the panorama and a progress/ETA
+estimate are displayed on success. On a successful match the
+axis positions are corrected to the image-derived position, axis
+anchors and step sizes are updated every fifth matched image,
+and images whose camera-vs-stage position deviation exceeds five
+times the recent median are rejected as well. The leg ends once
+the stage is within <code class="docutils literal notranslate"><span class="pre">atol</span></code> of the target (or, closer than
+<code class="docutils literal notranslate"><span class="pre">maxBlindStep</span></code>, after jumping the remainder in raw steps).</p>
+<p>If an image cannot be matched, the stack images responsible for
+the failed position calculation are deleted and the stage is
+navigated back to a known position (randomly picked among the
+four closest stack images); if <code class="docutils literal notranslate"><span class="pre">autofocusOnReject</span></code> is set, the
+focus is refined afterwards and a random z offset is applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – Target x position(s) in stage units; see above for the
+accepted forms.</p></li>
+<li><p><strong>y</strong> – Target y position(s); <code class="docutils literal notranslate"><span class="pre">None</span></code> interprets <code class="docutils literal notranslate"><span class="pre">x</span></code> as an
+<code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">2)</span></code> position array.</p></li>
+<li><p><strong>atol</strong> – Distance in stage units within which the target counts
+as reached.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">maxConsecutiveRejects</span></code> images in a row
+    cannot be matched (the stage keeps losing track of its
+    position).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.panorama">
+<span class="sig-name descname"><span class="pre">panorama</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.panorama" title="Link to this definition">¶</a></dt>
+<dd><p>Return the stitched panorama of the current image stack.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The panorama image (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">pbrlib.vision.ImageStack.panorama()</span></code>),
+or a 10x10 black placeholder image if the stack is empty or
+does not exist yet.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.savePanorama">
+<span class="sig-name descname"><span class="pre">savePanorama</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.savePanorama" title="Link to this definition">¶</a></dt>
+<dd><p>Save the panorama as a JPEG file into the data directory.</p>
+<p>The file name is generated by <code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.db.getDataFilename()</span></code>
+(base name <code class="docutils literal notranslate"><span class="pre">'panorama'</span></code>, suffix <code class="docutils literal notranslate"><span class="pre">'jpg'</span></code>) with a timestamp
+prefix, so existing files are not overwritten; the chosen path
+is printed.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="pbrlib.experiments.focus_helper.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">pbrlib.experiments.focus_helper</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="pbrlib.experiments.adr_helper.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">pbrlib.experiments.adr_helper</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Philipp Bredol
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">pbrlib.experiments.camera_positioning_helper</a><ul>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.__init__"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.autofocus"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.autofocus()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.freshImg"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.freshImg()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.calcKeypoints"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.calcKeypoints()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.calcImgShift"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.calcImgShift()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.resetPixelStepMap"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.resetPixelStepMap()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.resetImageStack"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.resetImageStack()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.addToStack"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.addToStack()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.measurePosition"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.measurePosition()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreRectGrid"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.exploreRectGrid()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreHexGrid"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.exploreHexGrid()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.exploreSpiralGrid"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.exploreSpiralGrid()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.move"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.move()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.refineCurrentPosition"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.refineCurrentPosition()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.goto"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.goto()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.panorama"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.panorama()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.experiments.camera_positioning_helper.CameraPositioningHelper.savePanorama"><code class="docutils literal notranslate"><span class="pre">CameraPositioningHelper.savePanorama()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=39578acf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

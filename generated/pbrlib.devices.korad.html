@@ -1,0 +1,1317 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="pbrlib.devices.laserpowercontrol_class" href="pbrlib.devices.laserpowercontrol_class.html"><link rel="prev" title="pbrlib.devices.keithly6430" href="pbrlib.devices.keithly6430.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>pbrlib.devices.korad - pbrlib documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">pbrlib documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">pbrlib documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../user-guide/index.html">User guide</a><input aria-label="Toggle navigation of User guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/db.html">Data files and spectra with pbrlib.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/devices.html">Devices and instrument connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/experiments.html">Measurement runs and resonance tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/filt.html">Filtering, peak detection, and resonance fits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/io.html">Input and output with pbrlib.io</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/materials.html">Material properties with pbrlib.materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/para.html">Processes, threads, and locks with pbrlib.para</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/quick-tour.html">Quick tour of pbrlib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/solve.html">Solving Euler–Bernoulli beams and damping models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/tune.html">Tuning studies and colormap plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pages/utils.html">Utilities: grids, iteration, conditions, and parsing</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="pbrlib.html">pbrlib</a><input aria-label="Toggle navigation of pbrlib" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.cfg.html">pbrlib.cfg</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.db.html">pbrlib.db</a><input aria-label="Toggle navigation of pbrlib.db" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.analyzed.html">pbrlib.db.analyzed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.analyzer.html">pbrlib.db.analyzer</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.db.datafiles.html">pbrlib.db.datafiles</a><input aria-label="Toggle navigation of pbrlib.db.datafiles" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.autofocus.html">pbrlib.db.datafiles.autofocus</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.background.html">pbrlib.db.datafiles.background</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.comment.html">pbrlib.db.datafiles.comment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.common.html">pbrlib.db.datafiles.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.noise.html">pbrlib.db.datafiles.noise</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.spectra.html">pbrlib.db.datafiles.spectra</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.sweep.html">pbrlib.db.datafiles.sweep</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.db.datafiles.tracked_resonances.html">pbrlib.db.datafiles.tracked_resonances</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.diary.html">pbrlib.db.diary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.journal.html">pbrlib.db.journal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.matlab_file.html">pbrlib.db.matlab_file</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="pbrlib.devices.html">pbrlib.devices</a><input aria-label="Toggle navigation of pbrlib.devices" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.alicat_mfc.html">pbrlib.devices.alicat_mfc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.arduino.html">pbrlib.devices.arduino</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.attenuator.html">pbrlib.devices.attenuator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.atto.html">pbrlib.devices.atto</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.atto_ether.html">pbrlib.devices.atto_ether</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.attoman.html">pbrlib.devices.attoman</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.cobolt_laser.html">pbrlib.devices.cobolt_laser</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.devices.external_drivers.html">pbrlib.devices.external_drivers</a><input aria-label="Toggle navigation of pbrlib.devices.external_drivers" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.devices.external_drivers.TLPM.html">pbrlib.devices.external_drivers.TLPM</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.gamma_vacuum_pump.html">pbrlib.devices.gamma_vacuum_pump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.generic_positioner.html">pbrlib.devices.generic_positioner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.generic_vna.html">pbrlib.devices.generic_vna</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.keithly2182a.html">pbrlib.devices.keithly2182a</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.keithly6430.html">pbrlib.devices.keithly6430</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pbrlib.devices.korad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.laserpowercontrol_class.html">pbrlib.devices.laserpowercontrol_class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.peaktech2040.html">pbrlib.devices.peaktech2040</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.pfeiffer_pump.html">pbrlib.devices.pfeiffer_pump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.powermeter_visa_wrapper.html">pbrlib.devices.powermeter_visa_wrapper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.ppms.html">pbrlib.devices.ppms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.redpitaya.html">pbrlib.devices.redpitaya</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.sa.html">pbrlib.devices.sa</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_camera.html">pbrlib.devices.thorlabs_camera</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_positioner.html">pbrlib.devices.thorlabs_positioner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.thorlabs_powermeter.html">pbrlib.devices.thorlabs_powermeter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.visautils.html">pbrlib.devices.visautils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.vna.html">pbrlib.devices.vna</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.zinst.html">pbrlib.devices.zinst</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.zvna.html">pbrlib.devices.zvna</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.experiments.html">pbrlib.experiments</a><input aria-label="Toggle navigation of pbrlib.experiments" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.adr_helper.html">pbrlib.experiments.adr_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.camera_positioning_helper.html">pbrlib.experiments.camera_positioning_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.focus_helper.html">pbrlib.experiments.focus_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.generic_experiment.html">pbrlib.experiments.generic_experiment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.lab_pc_services.html">pbrlib.experiments.lab_pc_services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.monitor_helper.html">pbrlib.experiments.monitor_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.piezo_helper.html">pbrlib.experiments.piezo_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.pl_measurement_run.html">pbrlib.experiments.pl_measurement_run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.position_scan_helper.html">pbrlib.experiments.position_scan_helper</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.html">pbrlib.experiments.resonance_tracker</a><input aria-label="Toggle navigation of pbrlib.experiments.resonance_tracker" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.common.html">pbrlib.experiments.resonance_tracker.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.storing_resonance_tracker.html">pbrlib.experiments.resonance_tracker.storing_resonance_tracker</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_helper.html">pbrlib.experiments.spectra_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.spectra_measurement_run.html">pbrlib.experiments.spectra_measurement_run</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.html">pbrlib.filt</a><input aria-label="Toggle navigation of pbrlib.filt" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.euler_bernoulli_detector.html">pbrlib.filt.euler_bernoulli_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.filtering.html">pbrlib.filt.filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fit_collection.html">pbrlib.filt.fit_collection</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.fits.html">pbrlib.filt.fits</a><input aria-label="Toggle navigation of pbrlib.filt.fits" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.common.html">pbrlib.filt.fits.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_fit.html">pbrlib.filt.fits.duffing_spectrum_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_power_sweep_fit.html">pbrlib.filt.fits.duffing_spectrum_power_sweep_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.ebb_dilu_fit.html">pbrlib.filt.fits.ebb_dilu_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.fano_fit.html">pbrlib.filt.fits.fano_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.linear_resonance_peak_fit.html">pbrlib.filt.fits.linear_resonance_peak_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.ringdown_fit.html">pbrlib.filt.fits.ringdown_fit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.fits.uncertain.html">pbrlib.filt.fits.uncertain</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fourier.html">pbrlib.filt.fourier</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.intervals.html">pbrlib.filt.intervals</a><input aria-label="Toggle navigation of pbrlib.filt.intervals" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.common.html">pbrlib.filt.intervals.common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.detect_flyax.html">pbrlib.filt.intervals.detect_flyax</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.intervals.detect_rolling_median.html">pbrlib.filt.intervals.detect_rolling_median</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="pbrlib.filt.mode_number_detector.html">pbrlib.filt.mode_number_detector</a><input aria-label="Toggle navigation of pbrlib.filt.mode_number_detector" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.branch_detector.html">pbrlib.filt.mode_number_detector.branch_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.ebb_detector.html">pbrlib.filt.mode_number_detector.ebb_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.guessed_detector.html">pbrlib.filt.mode_number_detector.guessed_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.hopping_detector.html">pbrlib.filt.mode_number_detector.hopping_detector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="pbrlib.filt.mode_number_detector.mode_collection.html">pbrlib.filt.mode_number_detector.mode_collection</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.spectra.html">pbrlib.filt.spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.full.html">pbrlib.full</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.gen.html">pbrlib.gen</a><input aria-label="Toggle navigation of pbrlib.gen" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.duffing_resonance.html">pbrlib.gen.duffing_resonance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.linear_resonance.html">pbrlib.gen.linear_resonance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.gen.patterns.html">pbrlib.gen.patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.io.html">pbrlib.io</a><input aria-label="Toggle navigation of pbrlib.io" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.calen_contact.html">pbrlib.io.calen_contact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.file.html">pbrlib.io.file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.hdf5_storage.html">pbrlib.io.hdf5_storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.parsing.html">pbrlib.io.parsing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.plotting.html">pbrlib.io.plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.pretty.html">pbrlib.io.pretty</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.tele.html">pbrlib.io.tele</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.io.warp.html">pbrlib.io.warp</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.materials.html">pbrlib.materials</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.panels.html">pbrlib.panels</a><input aria-label="Toggle navigation of pbrlib.panels" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.flask_server.html">pbrlib.panels.flask_server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.microscope.html">pbrlib.panels.microscope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.monitor.html">pbrlib.panels.monitor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.video_server.html">pbrlib.panels.video_server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.panels.websockets_server.html">pbrlib.panels.websockets_server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.para.html">pbrlib.para</a><input aria-label="Toggle navigation of pbrlib.para" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.locks.html">pbrlib.para.locks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.processes.html">pbrlib.para.processes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.para.threads.html">pbrlib.para.threads</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.solve.html">pbrlib.solve</a><input aria-label="Toggle navigation of pbrlib.solve" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.ebb_solver.html">pbrlib.solve.ebb_solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.generic_solver.html">pbrlib.solve.generic_solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.mechanics_losses.html">pbrlib.solve.mechanics_losses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.solve.wilson_rae_dilution.html">pbrlib.solve.wilson_rae_dilution</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.tune.html">pbrlib.tune</a><input aria-label="Toggle navigation of pbrlib.tune" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.tune.tuning_plot.html">pbrlib.tune.tuning_plot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.tune.tuning_study.html">pbrlib.tune.tuning_study</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.utils.html">pbrlib.utils</a><input aria-label="Toggle navigation of pbrlib.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.io.html">pbrlib.utils.io</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.iterators.html">pbrlib.utils.iterators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.local_file_cache.html">pbrlib.utils.local_file_cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.notebook_hacks.html">pbrlib.utils.notebook_hacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.parsing.html">pbrlib.utils.parsing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.plotting.html">pbrlib.utils.plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.scripting.html">pbrlib.utils.scripting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.share.html">pbrlib.utils.share</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.structures.html">pbrlib.utils.structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.utils.timing.html">pbrlib.utils.timing</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.vision.html">pbrlib.vision</a><input aria-label="Toggle navigation of pbrlib.vision" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.vision.image.html">pbrlib.vision.image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.vision.image_stack.html">pbrlib.vision.image_stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.cfg.html">pbrlib.cfg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.materials.html">pbrlib.materials</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.db.html">pbrlib.db</a><input aria-label="Toggle navigation of pbrlib.db" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.analyzed.html">pbrlib.db.analyzed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.analyzer.html">pbrlib.db.analyzer</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.db.datafiles.html">pbrlib.db.datafiles</a><input aria-label="Toggle navigation of pbrlib.db.datafiles" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.autofocus.html">pbrlib.db.datafiles.autofocus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.background.html">pbrlib.db.datafiles.background</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.comment.html">pbrlib.db.datafiles.comment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.common.html">pbrlib.db.datafiles.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.noise.html">pbrlib.db.datafiles.noise</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.spectra.html">pbrlib.db.datafiles.spectra</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.sweep.html">pbrlib.db.datafiles.sweep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.db.datafiles.tracked_resonances.html">pbrlib.db.datafiles.tracked_resonances</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.diary.html">pbrlib.db.diary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.journal.html">pbrlib.db.journal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.db.matlab_file.html">pbrlib.db.matlab_file</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="pbrlib.devices.html">pbrlib.devices</a><input aria-label="Toggle navigation of pbrlib.devices" checked="" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.alicat_mfc.html">pbrlib.devices.alicat_mfc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.arduino.html">pbrlib.devices.arduino</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.attenuator.html">pbrlib.devices.attenuator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.atto.html">pbrlib.devices.atto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.atto_ether.html">pbrlib.devices.atto_ether</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.attoman.html">pbrlib.devices.attoman</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.cobolt_laser.html">pbrlib.devices.cobolt_laser</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.devices.external_drivers.html">pbrlib.devices.external_drivers</a><input aria-label="Toggle navigation of pbrlib.devices.external_drivers" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.devices.external_drivers.TLPM.html">pbrlib.devices.external_drivers.TLPM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.gamma_vacuum_pump.html">pbrlib.devices.gamma_vacuum_pump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.generic_positioner.html">pbrlib.devices.generic_positioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.generic_vna.html">pbrlib.devices.generic_vna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.keithly2182a.html">pbrlib.devices.keithly2182a</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.keithly6430.html">pbrlib.devices.keithly6430</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">pbrlib.devices.korad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.laserpowercontrol_class.html">pbrlib.devices.laserpowercontrol_class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.peaktech2040.html">pbrlib.devices.peaktech2040</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.pfeiffer_pump.html">pbrlib.devices.pfeiffer_pump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.powermeter_visa_wrapper.html">pbrlib.devices.powermeter_visa_wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.ppms.html">pbrlib.devices.ppms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.redpitaya.html">pbrlib.devices.redpitaya</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.sa.html">pbrlib.devices.sa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_camera.html">pbrlib.devices.thorlabs_camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_positioner.html">pbrlib.devices.thorlabs_positioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.thorlabs_powermeter.html">pbrlib.devices.thorlabs_powermeter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.visautils.html">pbrlib.devices.visautils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.vna.html">pbrlib.devices.vna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.zinst.html">pbrlib.devices.zinst</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.devices.zvna.html">pbrlib.devices.zvna</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.experiments.html">pbrlib.experiments</a><input aria-label="Toggle navigation of pbrlib.experiments" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.adr_helper.html">pbrlib.experiments.adr_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.camera_positioning_helper.html">pbrlib.experiments.camera_positioning_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.focus_helper.html">pbrlib.experiments.focus_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.generic_experiment.html">pbrlib.experiments.generic_experiment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.lab_pc_services.html">pbrlib.experiments.lab_pc_services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.monitor_helper.html">pbrlib.experiments.monitor_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.piezo_helper.html">pbrlib.experiments.piezo_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.pl_measurement_run.html">pbrlib.experiments.pl_measurement_run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.position_scan_helper.html">pbrlib.experiments.position_scan_helper</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.html">pbrlib.experiments.resonance_tracker</a><input aria-label="Toggle navigation of pbrlib.experiments.resonance_tracker" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.common.html">pbrlib.experiments.resonance_tracker.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.experiments.resonance_tracker.storing_resonance_tracker.html">pbrlib.experiments.resonance_tracker.storing_resonance_tracker</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_helper.html">pbrlib.experiments.spectra_helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.experiments.spectra_measurement_run.html">pbrlib.experiments.spectra_measurement_run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.common.html">pbrlib.experiments.spectra_helper.common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.interval_logic.html">pbrlib.experiments.spectra_helper.interval_logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.power_logic.html">pbrlib.experiments.spectra_helper.power_logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper.spectra_helper.html">pbrlib.experiments.spectra_helper.spectra_helper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.common.html">pbrlib.experiments.spectra_helper_v2.common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.recorder_worker.html">pbrlib.experiments.spectra_helper_v2.recorder_worker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.experiments.spectra_helper_v2.spectra_helper_v2.html">pbrlib.experiments.spectra_helper_v2.spectra_helper_v2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pbrlib.full.html">pbrlib.full</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.filt.html">pbrlib.filt</a><input aria-label="Toggle navigation of pbrlib.filt" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.euler_bernoulli_detector.html">pbrlib.filt.euler_bernoulli_detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.filtering.html">pbrlib.filt.filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.fit_collection.html">pbrlib.filt.fit_collection</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.fits.html">pbrlib.filt.fits</a><input aria-label="Toggle navigation of pbrlib.filt.fits" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.common.html">pbrlib.filt.fits.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_fit.html">pbrlib.filt.fits.duffing_spectrum_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.duffing_spectrum_power_sweep_fit.html">pbrlib.filt.fits.duffing_spectrum_power_sweep_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.ebb_dilu_fit.html">pbrlib.filt.fits.ebb_dilu_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.fano_fit.html">pbrlib.filt.fits.fano_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.linear_resonance_peak_fit.html">pbrlib.filt.fits.linear_resonance_peak_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.ringdown_fit.html">pbrlib.filt.fits.ringdown_fit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.fits.uncertain.html">pbrlib.filt.fits.uncertain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.fourier.html">pbrlib.filt.fourier</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.intervals.html">pbrlib.filt.intervals</a><input aria-label="Toggle navigation of pbrlib.filt.intervals" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.common.html">pbrlib.filt.intervals.common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.detect_flyax.html">pbrlib.filt.intervals.detect_flyax</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.intervals.detect_rolling_median.html">pbrlib.filt.intervals.detect_rolling_median</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="pbrlib.filt.mode_number_detector.html">pbrlib.filt.mode_number_detector</a><input aria-label="Toggle navigation of pbrlib.filt.mode_number_detector" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.branch_detector.html">pbrlib.filt.mode_number_detector.branch_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.ebb_detector.html">pbrlib.filt.mode_number_detector.ebb_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.guessed_detector.html">pbrlib.filt.mode_number_detector.guessed_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.hopping_detector.html">pbrlib.filt.mode_number_detector.hopping_detector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pbrlib.filt.mode_number_detector.mode_collection.html">pbrlib.filt.mode_number_detector.mode_collection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.filt.spectra.html">pbrlib.filt.spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.gen.html">pbrlib.gen</a><input aria-label="Toggle navigation of pbrlib.gen" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.duffing_resonance.html">pbrlib.gen.duffing_resonance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.linear_resonance.html">pbrlib.gen.linear_resonance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.gen.patterns.html">pbrlib.gen.patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.io.html">pbrlib.io</a><input aria-label="Toggle navigation of pbrlib.io" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.calen_contact.html">pbrlib.io.calen_contact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.file.html">pbrlib.io.file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.hdf5_storage.html">pbrlib.io.hdf5_storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.parsing.html">pbrlib.io.parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.plotting.html">pbrlib.io.plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.pretty.html">pbrlib.io.pretty</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.tele.html">pbrlib.io.tele</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.io.warp.html">pbrlib.io.warp</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.panels.html">pbrlib.panels</a><input aria-label="Toggle navigation of pbrlib.panels" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.flask_server.html">pbrlib.panels.flask_server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.microscope.html">pbrlib.panels.microscope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.monitor.html">pbrlib.panels.monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.video_server.html">pbrlib.panels.video_server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.panels.websockets_server.html">pbrlib.panels.websockets_server</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.para.html">pbrlib.para</a><input aria-label="Toggle navigation of pbrlib.para" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.locks.html">pbrlib.para.locks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.processes.html">pbrlib.para.processes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.para.threads.html">pbrlib.para.threads</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.solve.html">pbrlib.solve</a><input aria-label="Toggle navigation of pbrlib.solve" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.ebb_solver.html">pbrlib.solve.ebb_solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.generic_solver.html">pbrlib.solve.generic_solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.mechanics_losses.html">pbrlib.solve.mechanics_losses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.solve.wilson_rae_dilution.html">pbrlib.solve.wilson_rae_dilution</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.tune.html">pbrlib.tune</a><input aria-label="Toggle navigation of pbrlib.tune" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.tune.tuning_plot.html">pbrlib.tune.tuning_plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.tune.tuning_study.html">pbrlib.tune.tuning_study</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.utils.html">pbrlib.utils</a><input aria-label="Toggle navigation of pbrlib.utils" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.io.html">pbrlib.utils.io</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.iterators.html">pbrlib.utils.iterators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.local_file_cache.html">pbrlib.utils.local_file_cache</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.notebook_hacks.html">pbrlib.utils.notebook_hacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.parsing.html">pbrlib.utils.parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.plotting.html">pbrlib.utils.plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.scripting.html">pbrlib.utils.scripting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.share.html">pbrlib.utils.share</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.structures.html">pbrlib.utils.structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.utils.timing.html">pbrlib.utils.timing</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="pbrlib.vision.html">pbrlib.vision</a><input aria-label="Toggle navigation of pbrlib.vision" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.vision.image.html">pbrlib.vision.image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pbrlib.vision.image_stack.html">pbrlib.vision.image_stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-pbrlib.devices.korad">
+<span id="pbrlib-devices-korad"></span><h1>pbrlib.devices.korad<a class="headerlink" href="#module-pbrlib.devices.korad" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Toplevel modules in <code class="docutils literal notranslate"><span class="pre">pbrlib</span></code> typically re-export all names from their
+respective submodules using star-imports (e.g., <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.submodule</span> <span class="pre">import</span> <span class="pre">*</span></code>).</p>
+<p>This provides two primary ways to access the library:</p>
+<ul class="simple">
+<li><p><strong>Module-based import</strong>: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pbrlib</span> <span class="pre">import</span> <span class="pre">io</span></code>. This keeps the namespace
+clean and avoids naming collisions. The disadvantage is that each required
+submodule must be imported separately.</p></li>
+<li><p><strong>Full-namespace import</strong>: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pbrlib.full</span> <span class="pre">import</span> <span class="pre">*</span></code>. This provides
+maximum convenience: commonly used tools, including NumPy and Matplotlib,
+are available globally, making it ideal for interactive notebooks. The
+disadvantage is that it pollutes the global namespace and can cause naming
+collisions in larger scripts.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">pbrlib.full</span></code> module acts as a convenience aggregator that imports
+all major submodules and common third-party dependencies into a single
+namespace.</p>
+</div>
+<p>pbrlib.devices.korad module.</p>
+<p>API documentation: <a class="reference external" href="https://zaphb.github.io/pbrlib-docs/generated/pbrlib.devices.korad.html">https://zaphb.github.io/pbrlib-docs/generated/pbrlib.devices.korad.html</a></p>
+<p class="rubric">Classes</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pbrlib.devices.korad.Korad" title="pbrlib.devices.korad.Korad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Korad</span></code></a>([port, timeout, retries, _s])</p></td>
+<td><p>Serial driver for a Korad KA3005P bench power supply.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl" title="pbrlib.devices.korad.KoradHeaterControl"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KoradHeaterControl</span></code></a>(getTempFunc[, ...])</p></td>
+<td><p>Closed-loop PID temperature control via a Korad power supply.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.devices.korad.</span></span><span class="sig-name descname"><span class="pre">Korad</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Serial driver for a Korad KA3005P bench power supply.</p>
+<p>Speaks the supply’s SCPI-like ASCII protocol over a serial
+connection (all commands uppercased, terminated with <code class="docutils literal notranslate"><span class="pre">\n</span></code>).
+All serial access is serialized through the module-level
+<code class="docutils literal notranslate"><span class="pre">_SERIAL_LOCK</span></code>. Provides output control, voltage/current
+setpoints and measurements, plus software-side caps that clamp
+the setpoints.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the Korad instance.</p>
+<p>Connects to the supply (via <code class="xref py py-func docutils literal notranslate"><span class="pre">_connect()</span></code>, unless a serial
+object is passed directly), initializes the software-side
+voltage/current caps and registers <a class="reference internal" href="#pbrlib.devices.korad.Korad.quit" title="pbrlib.devices.korad.Korad.quit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quit()</span></code></a> to run at
+interpreter exit (switching the output off).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>port</strong> – Serial port (name or iterable of names) to connect to;
+<code class="docutils literal notranslate"><span class="pre">None</span></code> auto-detects the supply.</p></li>
+<li><p><strong>timeout</strong> – Per-query timeout (in s) for <code class="xref py py-meth docutils literal notranslate"><span class="pre">_query()</span></code>
+(default 1).</p></li>
+<li><p><strong>retries</strong> – Number of <code class="xref py py-meth docutils literal notranslate"><span class="pre">_query()</span></code> attempts before raising
+(default 3).</p></li>
+<li><p><strong>_s</strong> – Pre-opened <code class="docutils literal notranslate"><span class="pre">serial.Serial</span></code> object to use instead of
+connecting; internal, used by <code class="xref py py-func docutils literal notranslate"><span class="pre">_connect()</span></code> for
+probing.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If auto-detection finds no (or multiple)
+    matching supplies (see <code class="xref py py-func docutils literal notranslate"><span class="pre">_connect()</span></code>).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.quit">
+<span class="sig-name descname"><span class="pre">quit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.quit" title="Link to this definition">¶</a></dt>
+<dd><p>Quit the instance and switch the output off.</p>
+<p>Resets the supply (output off, setpoints zero) and marks the
+instance as quit; any further use raises <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RuntimeError</span></code></a>.
+Registered to run automatically at interpreter exit.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.idn">
+<span class="sig-name descname"><span class="pre">idn</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.idn" title="Link to this definition">¶</a></dt>
+<dd><p>Return the instrument identification.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">*idn?</span></code> response string of the supply.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Reset the supply to a safe state.</p>
+<p>Switches the output off and sets voltage and current setpoint
+to zero.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.setVoltageCap">
+<span class="sig-name descname"><span class="pre">setVoltageCap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voltageCap</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.setVoltageCap" title="Link to this definition">¶</a></dt>
+<dd><p>Set the software-side voltage cap.</p>
+<p>Stores the cap and clamps the current voltage setpoint down
+to it if it exceeds the new cap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>voltageCap</strong> – Maximum voltage (in V) accepted by
+<a class="reference internal" href="#pbrlib.devices.korad.Korad.setVoltageSetpoint" title="pbrlib.devices.korad.Korad.setVoltageSetpoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setVoltageSetpoint()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.getVoltageCap">
+<span class="sig-name descname"><span class="pre">getVoltageCap</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.getVoltageCap" title="Link to this definition">¶</a></dt>
+<dd><p>Return the software-side voltage cap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The maximum voltage (in V) accepted by
+<a class="reference internal" href="#pbrlib.devices.korad.Korad.setVoltageSetpoint" title="pbrlib.devices.korad.Korad.setVoltageSetpoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setVoltageSetpoint()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.setCurrentCap">
+<span class="sig-name descname"><span class="pre">setCurrentCap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">currentCap</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.setCurrentCap" title="Link to this definition">¶</a></dt>
+<dd><p>Set the software-side current cap.</p>
+<p>Stores the cap and clamps the current setpoint down to it if
+it exceeds the new cap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>currentCap</strong> – Maximum current (in A) accepted by
+<a class="reference internal" href="#pbrlib.devices.korad.Korad.setCurrentSetpoint" title="pbrlib.devices.korad.Korad.setCurrentSetpoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setCurrentSetpoint()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.getCurrentCap">
+<span class="sig-name descname"><span class="pre">getCurrentCap</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.getCurrentCap" title="Link to this definition">¶</a></dt>
+<dd><p>Return the software-side current cap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The maximum current (in A) accepted by
+<a class="reference internal" href="#pbrlib.devices.korad.Korad.setCurrentSetpoint" title="pbrlib.devices.korad.Korad.setCurrentSetpoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setCurrentSetpoint()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.setOutput">
+<span class="sig-name descname"><span class="pre">setOutput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doCheck</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.setOutput" title="Link to this definition">¶</a></dt>
+<dd><p>Switch the output on or off.</p>
+<p>Writes <code class="docutils literal notranslate"><span class="pre">out1</span></code>/<code class="docutils literal notranslate"><span class="pre">out0</span></code> and – unless <code class="docutils literal notranslate"><span class="pre">doCheck</span></code> is false –
+verifies the new state via <a class="reference internal" href="#pbrlib.devices.korad.Korad.getOutput" title="pbrlib.devices.korad.Korad.getOutput"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getOutput()</span></code></a>, retrying up to 3
+times with exponential backoff and a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">UserWarning</span></code></a> per
+attempt.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>enable</strong> – Whether the output should be on.</p></li>
+<li><p><strong>doCheck</strong> – Whether to verify the state by reading it back
+(default <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If the state still mismatches after 3 retries.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.getOutput">
+<span class="sig-name descname"><span class="pre">getOutput</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.getOutput" title="Link to this definition">¶</a></dt>
+<dd><p>Return the output state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the output is on (bit <code class="docutils literal notranslate"><span class="pre">0x40</span></code> of the <code class="docutils literal notranslate"><span class="pre">status?</span></code>
+response is set), else <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.setVoltageSetpoint">
+<span class="sig-name descname"><span class="pre">setVoltageSetpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voltage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.setVoltageSetpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Set the voltage setpoint.</p>
+<p>Skips the write if the requested value is within 0.005 V of
+the last requested one; otherwise writes the value clamped to
+[0, voltage cap].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>voltage</strong> – Target voltage (in V).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.getVoltageSetpoint">
+<span class="sig-name descname"><span class="pre">getVoltageSetpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.getVoltageSetpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Return the voltage setpoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">Vset1</span></code> value (in V) currently set on the device.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.setCurrentSetpoint">
+<span class="sig-name descname"><span class="pre">setCurrentSetpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">current</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.setCurrentSetpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Set the current setpoint.</p>
+<p>Skips the write if the requested value is within 0.0005 A of
+the last requested one; otherwise writes the value clamped to
+[0, current cap].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>current</strong> – Target current (in A).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.getCurrentSetpoint">
+<span class="sig-name descname"><span class="pre">getCurrentSetpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.getCurrentSetpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Return the current setpoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">Iset1</span></code> value (in A) currently set on the device.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.getVoltage">
+<span class="sig-name descname"><span class="pre">getVoltage</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.getVoltage" title="Link to this definition">¶</a></dt>
+<dd><p>Return the measured output voltage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">Vout1</span></code> value (in V).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.getCurrent">
+<span class="sig-name descname"><span class="pre">getCurrent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.getCurrent" title="Link to this definition">¶</a></dt>
+<dd><p>Return the measured output current.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">Iout1</span></code> value (in A).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.Korad.getPower">
+<span class="sig-name descname"><span class="pre">getPower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.Korad.getPower" title="Link to this definition">¶</a></dt>
+<dd><p>Return the measured output power.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The product of <a class="reference internal" href="#pbrlib.devices.korad.Korad.getVoltage" title="pbrlib.devices.korad.Korad.getVoltage"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getVoltage()</span></code></a> and <a class="reference internal" href="#pbrlib.devices.korad.Korad.getCurrent" title="pbrlib.devices.korad.Korad.getCurrent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getCurrent()</span></code></a>
+(in W).</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pbrlib.devices.korad.</span></span><span class="sig-name descname"><span class="pre">KoradHeaterControl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">getTempFunc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltageCap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">currentCap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emergencyOffTemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">354</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minHeaterResistance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxHeaterResistance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">70</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">controlMode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'voltage'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">I</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.006666666666666667</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxHeaterResistanceUnhealthyTime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Closed-loop PID temperature control via a Korad power supply.</p>
+<p>Drives a sample heater from a <a class="reference internal" href="#pbrlib.devices.korad.Korad" title="pbrlib.devices.korad.Korad"><code class="xref py py-class docutils literal notranslate"><span class="pre">Korad</span></code></a> KA3005P supply and
+regulates the temperature returned by <code class="docutils literal notranslate"><span class="pre">getTempFunc</span></code> (in K)
+with a PID loop running in the background thread
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">_keepVoltageAndCurrentUpdated()</span></code>. The loop includes a
+temperature ramp towards the setpoint (<code class="docutils literal notranslate"><span class="pre">setTempSetpoint</span></code>/
+<code class="docutils literal notranslate"><span class="pre">setTempRate</span></code>), an emergency shutoff above
+<code class="docutils literal notranslate"><span class="pre">emergencyOffTemperature</span></code> and a heater-resistance health
+check that disables the PID when the resistance leaves
+[minHeaterResistance, maxHeaterResistance] for too long.</p>
+<p>All methods are wrapped by the
+<code class="docutils literal notranslate"><span class="pre">pbrlib.devices.korad._HEATER_CONTROL_LOCK</span></code> lock (via
+<code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.para.lockWrapMethods()</span></code>), except the control loop
+itself, which acquires the lock per iteration; public methods
+therefore block while the loop is handling an iteration.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">getTempFunc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltageCap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">currentCap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emergencyOffTemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">354</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minHeaterResistance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxHeaterResistance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">70</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">controlMode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'voltage'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">I</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.006666666666666667</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxHeaterResistanceUnhealthyTime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the KoradHeaterControl instance.</p>
+<p>Creates the power supply, applies the limits via
+<a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setLimits" title="pbrlib.devices.korad.KoradHeaterControl.setLimits"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setLimits()</span></code></a>, initializes the PID loop state from the
+current temperature and starts the background control-loop
+thread (which starts running immediately).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>getTempFunc</strong> – Zero-argument callable returning the current
+temperature (in K).</p></li>
+<li><p><strong>voltageCap</strong> – Maximum supply voltage (in V) (default 10).</p></li>
+<li><p><strong>currentCap</strong> – Maximum supply current (in A) (default 0.3).</p></li>
+<li><p><strong>emergencyOffTemperature</strong> – Temperature (in K) above which the
+PID is switched off immediately (default <code class="docutils literal notranslate"><span class="pre">274+80</span></code> =
+354 K, i.e. 80 °C).</p></li>
+<li><p><strong>minHeaterResistance</strong> – Minimum healthy heater resistance (in
+Ohm) (default 40).</p></li>
+<li><p><strong>maxHeaterResistance</strong> – Maximum healthy heater resistance (in
+Ohm) (default 70).</p></li>
+<li><p><strong>controlMode</strong> – Unused – the control mode is hardcoded to
+<code class="docutils literal notranslate"><span class="pre">'voltage'</span></code>.</p></li>
+<li><p><strong>P</strong> – Proportional gain (default 1/5).</p></li>
+<li><p><strong>I</strong> – Integral gain (default 1/150).</p></li>
+<li><p><strong>D</strong> – Derivative gain (default 0).</p></li>
+<li><p><strong>maxHeaterResistanceUnhealthyTime</strong> – Seconds the heater
+resistance may stay outside the healthy range (after more
+than 3 unhealthy iterations) before the PID is switched
+off (default 3).</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to the <a class="reference internal" href="#pbrlib.devices.korad.Korad" title="pbrlib.devices.korad.Korad"><code class="xref py py-class docutils literal notranslate"><span class="pre">Korad</span></code></a> constructor
+(e.g. <code class="docutils literal notranslate"><span class="pre">port</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.setPID">
+<span class="sig-name descname"><span class="pre">setPID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">I</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.setPID" title="Link to this definition">¶</a></dt>
+<dd><p>Set the PID coefficients.</p>
+<p>Clears any temperature-dependent lookup table (so the
+coefficients become temperature-independent again) and sets
+the new gains. Runs under the <code class="docutils literal notranslate"><span class="pre">_HEATER_CONTROL_LOCK</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>P</strong> – Proportional gain.</p></li>
+<li><p><strong>I</strong> – Integral gain.</p></li>
+<li><p><strong>D</strong> – Derivative gain.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.setPIDTemperatureDependent">
+<span class="sig-name descname"><span class="pre">setPIDTemperatureDependent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tempAndPIDTuples</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.setPIDTemperatureDependent" title="Link to this definition">¶</a></dt>
+<dd><p>Configure temperature-dependent PID coefficients.</p>
+<p>Stores the given (temperature, P, I, D) tuples as a lookup
+table sorted by temperature (via <code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.filt.sort()</span></code>);
+an empty argument removes the table (making the coefficients
+temperature-independent again).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>tempAndPIDTuples</strong> – Iterable of <code class="docutils literal notranslate"><span class="pre">(temperature,</span> <span class="pre">P,</span> <span class="pre">I,</span> <span class="pre">D)</span></code>
+tuples (temperature in K), or an empty iterable to clear
+the table.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.isPIDCoefficientsTemperatureDependent">
+<span class="sig-name descname"><span class="pre">isPIDCoefficientsTemperatureDependent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.isPIDCoefficientsTemperatureDependent" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the PID coefficients are temperature dependent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if a temperature lookup table is configured (see
+<a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setPIDTemperatureDependent" title="pbrlib.devices.korad.KoradHeaterControl.setPIDTemperatureDependent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setPIDTemperatureDependent()</span></code></a>), else <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.plotPIDTempDependence">
+<span class="sig-name descname"><span class="pre">plotPIDTempDependence</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.plotPIDTempDependence" title="Link to this definition">¶</a></dt>
+<dd><p>Plot the temperature-dependent PID coefficients.</p>
+<p>Interpolates the lookup table over a padded temperature range
+(500 points) and plots P, I and D against temperature in
+three stacked axes (the I and D axes via
+<code class="xref py py-func docutils literal notranslate"><span class="pre">pbrlib.io.plotInNexAxis()</span></code>); the y-axis units reflect
+the controller output unit implied by the control mode (V, A
+or W). Runs under the <code class="docutils literal notranslate"><span class="pre">_HEATER_CONTROL_LOCK</span></code>. Prints a
+message and does nothing if the coefficients are not
+temperature dependent.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.setLimits">
+<span class="sig-name descname"><span class="pre">setLimits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voltageCap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">currentCap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minHeaterResistance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxHeaterResistance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emergencyOffTemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxHeaterResistanceUnhealthyTime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.setLimits" title="Link to this definition">¶</a></dt>
+<dd><p>Set the safety limits.</p>
+<p>Each argument is applied only if it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>voltageCap</strong> – Maximum supply voltage (in V); forwarded to
+<a class="reference internal" href="#pbrlib.devices.korad.Korad.setVoltageCap" title="pbrlib.devices.korad.Korad.setVoltageCap"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Korad.setVoltageCap()</span></code></a>.</p></li>
+<li><p><strong>currentCap</strong> – Maximum supply current (in A); forwarded to
+<a class="reference internal" href="#pbrlib.devices.korad.Korad.setCurrentCap" title="pbrlib.devices.korad.Korad.setCurrentCap"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Korad.setCurrentCap()</span></code></a>.</p></li>
+<li><p><strong>minHeaterResistance</strong> – Minimum healthy heater resistance (in
+Ohm).</p></li>
+<li><p><strong>maxHeaterResistance</strong> – Maximum healthy heater resistance (in
+Ohm).</p></li>
+<li><p><strong>emergencyOffTemperature</strong> – Temperature (in K) above which the
+PID is switched off immediately.</p></li>
+<li><p><strong>maxHeaterResistanceUnhealthyTime</strong> – Seconds the heater
+resistance may stay outside the healthy range before the
+PID is switched off.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Reset the power supply.</p>
+<p>Forwards to <a class="reference internal" href="#pbrlib.devices.korad.Korad.reset" title="pbrlib.devices.korad.Korad.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Korad.reset()</span></code></a> (output off, setpoints zero).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.setEnable">
+<span class="sig-name descname"><span class="pre">setEnable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enable</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.setEnable" title="Link to this definition">¶</a></dt>
+<dd><p>Enable or disable the PID control loop.</p>
+<p>When switching from disabled to enabled, resets the PID loop
+state (integral, derivative, last error), resets the
+temperature setpoint and ramp start to the current
+temperature, and resets the supply. Then switches the supply
+output on (<code class="docutils literal notranslate"><span class="pre">enable</span></code> true) or resets it (<code class="docutils literal notranslate"><span class="pre">enable</span></code> false),
+and stores the new state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enable</strong> – Whether the PID loop should run.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.isEnabled">
+<span class="sig-name descname"><span class="pre">isEnabled</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.isEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the PID control loop is enabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if <a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setEnable" title="pbrlib.devices.korad.KoradHeaterControl.setEnable"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEnable()</span></code></a> was called with a true value,
+else <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.setUpdateFreq">
+<span class="sig-name descname"><span class="pre">setUpdateFreq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">freq</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.setUpdateFreq" title="Link to this definition">¶</a></dt>
+<dd><p>Set the PID loop update frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>freq</strong> – Desired update frequency (in Hz); clamped to
+[1e-3, 100].</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.getUpdateFreq">
+<span class="sig-name descname"><span class="pre">getUpdateFreq</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.getUpdateFreq" title="Link to this definition">¶</a></dt>
+<dd><p>Return the configured PID loop update frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The update frequency (in Hz) set via <a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setUpdateFreq" title="pbrlib.devices.korad.KoradHeaterControl.setUpdateFreq"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setUpdateFreq()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.getActualUpdateFreq">
+<span class="sig-name descname"><span class="pre">getActualUpdateFreq</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.getActualUpdateFreq" title="Link to this definition">¶</a></dt>
+<dd><p>Return the measured PID loop update frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The mean iteration frequency of the control loop (in Hz),
+measured over the last iterations; <code class="docutils literal notranslate"><span class="pre">nan</span></code> until the loop
+has run more than 5 iterations.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.setTempSetpoint">
+<span class="sig-name descname"><span class="pre">setTempSetpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setpoint</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.setTempSetpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Set the temperature setpoint and start ramping towards it.</p>
+<p>Ensures the PID is enabled (enabling it resets the setpoint
+to the current temperature first, so the ramp starts from a
+safe zero-power state). When ramping up, the ramp starts from
+the higher of the last effective setpoint and 1 K below the
+current temperature; when ramping down, from the last
+effective setpoint. The new setpoint is clamped to &gt;= 0 and
+the ramp start time is reset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>setpoint</strong> – Target temperature (in K).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.getTempSetpoint">
+<span class="sig-name descname"><span class="pre">getTempSetpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.getTempSetpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Return the temperature setpoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The target temperature (in K) set via <a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setTempSetpoint" title="pbrlib.devices.korad.KoradHeaterControl.setTempSetpoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setTempSetpoint()</span></code></a>
+(not the ramp-interpolated value – see
+<a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.getEffectiveSetpoint" title="pbrlib.devices.korad.KoradHeaterControl.getEffectiveSetpoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getEffectiveSetpoint()</span></code></a>).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.getEffectiveSetpoint">
+<span class="sig-name descname"><span class="pre">getEffectiveSetpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.getEffectiveSetpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Return the ramp-interpolated effective setpoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The temperature (in K) the controller is currently
+ramping towards, i.e. the value the PID error is computed
+against; updated by the control loop.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.setTempRate">
+<span class="sig-name descname"><span class="pre">setTempRate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tempRate</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.setTempRate" title="Link to this definition">¶</a></dt>
+<dd><p>Set the temperature ramp rate.</p>
+<p>Clamps the rate to &gt;= 0 and re-bases the ongoing ramp: the
+ramp start temperature becomes the current effective
+setpoint and the ramp start time is reset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>tempRate</strong> – Ramp rate (in K/s).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.getTempRate">
+<span class="sig-name descname"><span class="pre">getTempRate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.getTempRate" title="Link to this definition">¶</a></dt>
+<dd><p>Return the temperature ramp rate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The ramp rate (in K/s) set via <a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setTempRate" title="pbrlib.devices.korad.KoradHeaterControl.setTempRate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setTempRate()</span></code></a>
+(default 1/5).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.isTemperatureRampBusy">
+<span class="sig-name descname"><span class="pre">isTemperatureRampBusy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.isTemperatureRampBusy" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the temperature ramp is still in progress.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> while the rate-based ramp progress
+(<code class="docutils literal notranslate"><span class="pre">max(0,</span> <span class="pre">elapsed</span> <span class="pre">-</span> <span class="pre">3)</span> <span class="pre">*</span> <span class="pre">tempRate</span></code>) has not yet covered
+110% of the total setpoint change; i.e. the ramp is always
+considered busy for the first 3 seconds after it started.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.getHeaterResistance">
+<span class="sig-name descname"><span class="pre">getHeaterResistance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.getHeaterResistance" title="Link to this definition">¶</a></dt>
+<dd><p>Return the current heater resistance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The supply voltage divided by the supply current (in Ohm);
+<code class="docutils literal notranslate"><span class="pre">inf</span></code> if the measured current is exactly zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pbrlib.devices.korad.KoradHeaterControl.getHeaterPower">
+<span class="sig-name descname"><span class="pre">getHeaterPower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pbrlib.devices.korad.KoradHeaterControl.getHeaterPower" title="Link to this definition">¶</a></dt>
+<dd><p>Return the current heater power.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The measured supply output power (in W), i.e.
+<a class="reference internal" href="#pbrlib.devices.korad.Korad.getPower" title="pbrlib.devices.korad.Korad.getPower"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Korad.getPower()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="pbrlib.devices.laserpowercontrol_class.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">pbrlib.devices.laserpowercontrol_class</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="pbrlib.devices.keithly6430.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">pbrlib.devices.keithly6430</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Philipp Bredol
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">pbrlib.devices.korad</a><ul>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad"><code class="docutils literal notranslate"><span class="pre">Korad</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.__init__"><code class="docutils literal notranslate"><span class="pre">Korad.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.quit"><code class="docutils literal notranslate"><span class="pre">Korad.quit()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.idn"><code class="docutils literal notranslate"><span class="pre">Korad.idn()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.reset"><code class="docutils literal notranslate"><span class="pre">Korad.reset()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.setVoltageCap"><code class="docutils literal notranslate"><span class="pre">Korad.setVoltageCap()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.getVoltageCap"><code class="docutils literal notranslate"><span class="pre">Korad.getVoltageCap()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.setCurrentCap"><code class="docutils literal notranslate"><span class="pre">Korad.setCurrentCap()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.getCurrentCap"><code class="docutils literal notranslate"><span class="pre">Korad.getCurrentCap()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.setOutput"><code class="docutils literal notranslate"><span class="pre">Korad.setOutput()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.getOutput"><code class="docutils literal notranslate"><span class="pre">Korad.getOutput()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.setVoltageSetpoint"><code class="docutils literal notranslate"><span class="pre">Korad.setVoltageSetpoint()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.getVoltageSetpoint"><code class="docutils literal notranslate"><span class="pre">Korad.getVoltageSetpoint()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.setCurrentSetpoint"><code class="docutils literal notranslate"><span class="pre">Korad.setCurrentSetpoint()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.getCurrentSetpoint"><code class="docutils literal notranslate"><span class="pre">Korad.getCurrentSetpoint()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.getVoltage"><code class="docutils literal notranslate"><span class="pre">Korad.getVoltage()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.getCurrent"><code class="docutils literal notranslate"><span class="pre">Korad.getCurrent()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.Korad.getPower"><code class="docutils literal notranslate"><span class="pre">Korad.getPower()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl</span></code></a><ul>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.__init__"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setPID"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.setPID()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setPIDTemperatureDependent"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.setPIDTemperatureDependent()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.isPIDCoefficientsTemperatureDependent"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.isPIDCoefficientsTemperatureDependent()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.plotPIDTempDependence"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.plotPIDTempDependence()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setLimits"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.setLimits()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.reset"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.reset()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setEnable"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.setEnable()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.isEnabled"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.isEnabled()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setUpdateFreq"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.setUpdateFreq()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.getUpdateFreq"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.getUpdateFreq()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.getActualUpdateFreq"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.getActualUpdateFreq()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setTempSetpoint"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.setTempSetpoint()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.getTempSetpoint"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.getTempSetpoint()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.getEffectiveSetpoint"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.getEffectiveSetpoint()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.setTempRate"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.setTempRate()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.getTempRate"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.getTempRate()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.isTemperatureRampBusy"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.isTemperatureRampBusy()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.getHeaterResistance"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.getHeaterResistance()</span></code></a></li>
+<li><a class="reference internal" href="#pbrlib.devices.korad.KoradHeaterControl.getHeaterPower"><code class="docutils literal notranslate"><span class="pre">KoradHeaterControl.getHeaterPower()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=39578acf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>
